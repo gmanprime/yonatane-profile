@@ -6,8 +6,7 @@ import s from '../osc.module.css';
 /**
  * A vertical circuit trace in the left gutter of its parent. As the page
  * scrolls, a signal fills the trace down to the middle of the viewport and
- * every `[data-rail-node]` pad it passes lights up. Also drives the thin
- * `[data-scroll-progress]` bar in the top bar.
+ * every `[data-rail-node]` pad it passes lights up.
  *
  * Updates are written straight to the DOM inside requestAnimationFrame, so
  * scrolling never re-renders React.
@@ -24,7 +23,6 @@ export function ScrollTrace() {
     const host = rail?.parentElement;
     if (!rail || !fill || !head || !host) return;
 
-    const progress = document.querySelector<HTMLElement>('[data-scroll-progress]');
     let raf = 0;
 
     const update = () => {
@@ -42,11 +40,6 @@ export function ScrollTrace() {
         const y = r.top - box.top + r.height / 2;
         node.classList.toggle(s.railNodeLit, y <= len);
       });
-
-      if (progress) {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        progress.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
-      }
     };
 
     const schedule = () => {

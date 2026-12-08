@@ -1,19 +1,18 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import Link from 'next/link';
 import { PortfolioCard, type PortfolioArticleCardData } from './PortfolioCard';
 import styles from './portfolio.module.css';
 
 interface PortfolioGalleryProps {
   articles: PortfolioArticleCardData[];
+  /** @deprecated The site top bar now shows the author; kept for callers. */
   authorName?: string;
   hash?: string;
 }
 
 export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
   articles,
-  authorName = 'Yonatan Elias',
   hash,
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -51,19 +50,10 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
     });
   }, [articles, searchTerm, selectedTag]);
 
-  const homeHref = hash && hash !== 'default' ? `/p/${hash}` : '/';
-
   return (
     <div className={styles.galleryContainer}>
       {/* Header */}
       <header className={styles.galleryHeader}>
-        <Link href={homeHref} className={styles.backHomeLink}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <polyline points="15 18 9 12 15 6" />
-          </svg>
-          <span>{authorName}</span>
-        </Link>
-
         <span className={styles.galleryEyebrow}>{`// Lab notebook · ${articles.length} entries`}</span>
         <h1 className={styles.galleryTitle}>Case studies</h1>
         <p className={styles.gallerySubtitle}>

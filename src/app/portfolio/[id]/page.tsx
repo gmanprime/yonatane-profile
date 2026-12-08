@@ -4,6 +4,8 @@ import type { Metadata } from 'next';
 import { PortfolioService } from '@/lib/services/portfolio.service';
 import { ProfileService } from '@/lib/services/profile.service';
 import { OscShell } from '@/components/client/osc/OscShell';
+import { TopBar } from '@/components/client/osc/TopBar';
+import { buildSiteNav } from '@/components/client/osc/nav';
 import { ArticleReader } from '@/components/client/portfolio/ArticleReader';
 import { ArticleJsonLd } from '@/components/seo/JsonLd';
 import { type ExternalLinkItem } from '@/components/admin/portfolio/ExternalLinksManager';
@@ -78,6 +80,7 @@ export default async function PortfolioArticlePage({ params }: PortfolioArticleP
 
   return (
     <OscShell>
+      <TopBar {...buildSiteNav(profile, profileHash, true)} current="writing" />
       <ArticleJsonLd
         title={article.title}
         description={article.subtitle}

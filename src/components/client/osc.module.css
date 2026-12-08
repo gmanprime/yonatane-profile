@@ -106,10 +106,21 @@
   position: sticky;
   top: 0;
   z-index: 50;
+  transition: transform 0.32s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.32s ease;
   background: rgba(10, 12, 11, 0.82);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
+}
+
+.topBarHidden {
+  transform: translateY(-100%);
+  box-shadow: none;
+}
+
+/* Never hide while someone is tabbing through the bar */
+.topBarHidden:focus-within {
+  transform: none;
 }
 
 .topBarInner {
@@ -1693,11 +1704,13 @@ a.traceOrg:hover {
 /* ---------- Top-bar scroll progress ------------------------------------ */
 
 .progress {
-  position: absolute;
+  position: fixed;
+  top: 0;
   left: 0;
   right: 0;
-  bottom: -1px;
+  z-index: 60;
   height: 2px;
+  pointer-events: none;
   background: linear-gradient(90deg, var(--copper), var(--ch1) 70%, var(--ch2));
   transform: scaleX(0);
   transform-origin: left;

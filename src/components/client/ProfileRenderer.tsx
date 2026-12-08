@@ -2,12 +2,13 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { type ResolvedProfile, type ResolvedProfileSection } from '@/lib/types/profile.types';
+import { type ResolvedProfile } from '@/lib/types/profile.types';
 import { ThemeProvider } from './ThemeProvider';
 import { QRShareModal } from './QRShareModal';
 import { ClientTelemetry } from './ClientTelemetry';
 import { Hero, type Readout } from './osc/Hero';
-import { TopBar, type NavEntry } from './osc/TopBar';
+import { TopBar } from './osc/TopBar';
+import { buildSiteNav, isSocialSection, orderedSections } from './osc/nav';
 import { Section } from './osc/Section';
 import { ScrollTrace } from './osc/ScrollTrace';
 import {
@@ -36,12 +37,6 @@ interface ProfileRendererProps {
   hash?: string;
 }
 
-/** Preferred reading order; unknown/custom sections follow in their saved order. */
-const ORDER = ['experience', 'work', 'projects', 'skills', 'education', 'certifications', 'awards', 'honors', 'publications', 'languages', 'volunteer'];
-
-function navLabel(title: string) {
-  return title.split(/\s*[&,/]\s*/)[0].trim() || title;
-}
 
 export const ProfileRenderer: React.FC<ProfileRendererProps> = ({ profile, portfolioArticles = [], hash }) => {
   const [showQR, setShowQR] = useState(false);
@@ -66,36 +61,18 @@ export const ProfileRenderer: React.FC<ProfileRendererProps> = ({ profile, portf
     return map;
   }, [portfolioArticles]);
 
-  const isSocial = (t: string) => ['profiles', 'social'].includes(t.toLowerCase());
-
   const socials = useMemo(
-    () => profile.sections.find((sec) => isSocial(sec.type))?.items || [],
+    () => profile.sections.find((sec) => isSocialSection(sec.type))?.items || [],
     [profile.sections]
   );
 
-  const sections = useMemo(() => {
-    const visible = profile.sections.filter((sec) => !isSocial(sec.type) && sec.items && sec.items.length > 0);
-    const rank = (sec: ResolvedProfileSection) => {
-      const i = ORDER.indexOf(sec.type.toLowerCase());
-      return i === -1 ? ORDER.length : i;
-    };
-    return visible
-      .map((sec, i) => ({ sec, i }))
-      .sort((a, b) => rank(a.sec) - rank(b.sec) || a.i - b.i)
-      .map((x) => x.sec);
-  }, [profile.sections]);
+  const sections = useMemo(() => orderedSections(profile.sections), [profile.sections]);
 
-  const name = str(profile.basics.name) || profile.profile.name || 'Yonatan Elias';
-  const initials = name
-    .split(/\s+/)
-    .map((n) => n[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join('')
-    .toUpperCase();
-  const isHash = Boolean(hash && hash !== 'default');
-  const pdfUrl = `/api/v1/public/profile/${isHash ? hash : 'default'}/pdf`;
-  const blogPath = portfolioArticles.length > 0 ? (isHash ? `/p/${hash}/blog` : '/portfolio') : null;
+  const nav = useMemo(
+    () => buildSiteNav(profile, hash, portfolioArticles.length > 0),
+    [profile, hash, portfolioArticles.length]
+  );
+  const { name, pdfUrl, blogPath } = nav;
   const currentUrl = typeof window !== 'undefined' ? window.location.href : 'https://yonatanelias.dpdns.org';
   const year = new Date().getFullYear();
 
@@ -115,14 +92,6 @@ export const ProfileRenderer: React.FC<ProfileRendererProps> = ({ profile, portf
     return out.slice(0, 4);
   }, [profile.sections, portfolioArticles.length, year]);
 
-  const navEntries: NavEntry[] = useMemo(
-    () => [
-      ...(profile.summary ? [{ id: 'about', label: 'About' }] : []),
-      ...sections.map((sec) => ({ id: sec.id, label: navLabel(sec.title) })),
-    ],
-    [profile.summary, sections]
-  );
-
   // Hero focus chips: the skill category names (data-driven, no hardcoded claims)
   const focus = useMemo(() => {
     const skills = profile.sections.find((sec) => sec.type.toLowerCase() === 'skills')?.items || [];
@@ -139,7 +108,7 @@ export const ProfileRenderer: React.FC<ProfileRendererProps> = ({ profile, portf
         </a>
         <ClientTelemetry profileId={profile.profile.id} />
 
-        <TopBar initials={initials} name={name} entries={navEntries} pdfUrl={pdfUrl} blogPath={blogPath} onOpenQR={() => setShowQR(true)} />
+        <TopBar {...nav} onProfile onOpenQR={() => setShowQR(true)} />
 
         <Hero
           basics={profile.basics}

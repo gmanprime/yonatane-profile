@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import { PortfolioService } from '@/lib/services/portfolio.service';
 import { ProfileService } from '@/lib/services/profile.service';
 import { OscShell } from '@/components/client/osc/OscShell';
+import { TopBar } from '@/components/client/osc/TopBar';
+import { buildSiteNav } from '@/components/client/osc/nav';
 import { PortfolioGallery } from '@/components/client/portfolio/PortfolioGallery';
 import styles from '@/components/client/portfolio/portfolio.module.css';
 
@@ -51,6 +53,7 @@ export default async function StealthPortfolioPage({ params }: StealthPortfolioP
 
   return (
     <OscShell>
+      <TopBar {...buildSiteNav(profile, hash, true)} current="writing" />
       <div className={styles.portfolioPage}>
         <PortfolioGallery
           articles={articles}
