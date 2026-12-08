@@ -186,10 +186,10 @@ export default function AdminAnalyticsPage() {
       {/* Header Banner */}
       <section style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.02em', margin: 0 }}>
+          <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#e6ebe8', letterSpacing: '-0.02em', margin: 0 }}>
             Visitor Telemetry & Access Intelligence
           </h2>
-          <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginTop: '0.35rem', maxWidth: '680px', lineHeight: 1.5 }}>
+          <p style={{ color: '#9ba5a0', fontSize: '0.9rem', marginTop: '0.35rem', maxWidth: '680px', lineHeight: 1.5 }}>
             Real-time access logs, audience geographic breakdown, client device telemetry, and stealth hash conversion analytics.
           </p>
         </div>
@@ -375,7 +375,7 @@ export default function AdminAnalyticsPage() {
               </svg>
               <span>Daily Traffic Trend</span>
             </h4>
-            <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Hits per day</span>
+            <span style={{ fontSize: '0.75rem', color: '#6b7570' }}>Hits per day</span>
           </div>
 
           {analytics.timeline.length > 0 ? (
@@ -396,7 +396,7 @@ export default function AdminAnalyticsPage() {
               })}
             </div>
           ) : (
-            <div style={{ textAlign: 'center', padding: '3rem 0', color: '#64748b', fontStyle: 'italic', fontSize: '0.85rem' }}>
+            <div style={{ textAlign: 'center', padding: '3rem 0', color: '#6b7570', fontStyle: 'italic', fontSize: '0.85rem' }}>
               No timeline hits recorded in selected timeframe.
             </div>
           )}
@@ -434,7 +434,7 @@ export default function AdminAnalyticsPage() {
                 );
               })
             ) : (
-              <div style={{ textAlign: 'center', padding: '2rem 0', color: '#64748b', fontStyle: 'italic', fontSize: '0.85rem' }}>
+              <div style={{ textAlign: 'center', padding: '2rem 0', color: '#6b7570', fontStyle: 'italic', fontSize: '0.85rem' }}>
                 No device telemetry.
               </div>
             )}
@@ -451,7 +451,7 @@ export default function AdminAnalyticsPage() {
               </svg>
               <span>Geographic Distribution</span>
             </h4>
-            <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Top countries</span>
+            <span style={{ fontSize: '0.75rem', color: '#6b7570' }}>Top countries</span>
           </div>
 
           <div className={styles.distList}>
@@ -474,7 +474,7 @@ export default function AdminAnalyticsPage() {
                 );
               })
             ) : (
-              <div style={{ textAlign: 'center', padding: '2rem 0', color: '#64748b', fontStyle: 'italic', fontSize: '0.85rem' }}>
+              <div style={{ textAlign: 'center', padding: '2rem 0', color: '#6b7570', fontStyle: 'italic', fontSize: '0.85rem' }}>
                 No geo-location records yet.
               </div>
             )}
@@ -512,7 +512,7 @@ export default function AdminAnalyticsPage() {
                 );
               })
             ) : (
-              <div style={{ textAlign: 'center', padding: '2rem 0', color: '#64748b', fontStyle: 'italic', fontSize: '0.85rem' }}>
+              <div style={{ textAlign: 'center', padding: '2rem 0', color: '#6b7570', fontStyle: 'italic', fontSize: '0.85rem' }}>
                 No referrer telemetry recorded.
               </div>
             )}
@@ -524,8 +524,8 @@ export default function AdminAnalyticsPage() {
       <section className={styles.tableContainer}>
         <div className={styles.tableHeaderBar}>
           <div>
-            <span style={{ fontSize: '1.05rem', fontWeight: 700, color: '#ffffff' }}>Access Telemetry Stream</span>
-            <span style={{ fontSize: '0.75rem', color: '#94a3b8', marginLeft: '0.5rem', background: 'rgba(255,255,255,0.06)', padding: '0.15rem 0.5rem', borderRadius: '9999px' }}>
+            <span style={{ fontSize: '1.05rem', fontWeight: 700, color: '#e6ebe8' }}>Access Telemetry Stream</span>
+            <span style={{ fontSize: '0.75rem', color: '#9ba5a0', marginLeft: '0.5rem', background: 'rgba(255,255,255,0.06)', padding: '0.15rem 0.5rem', borderRadius: '9999px' }}>
               {analytics.recentVisits.length} events matching
             </span>
           </div>
@@ -559,10 +559,10 @@ export default function AdminAnalyticsPage() {
                 {analytics.recentVisits.map((item) => (
                   <tr key={item.id}>
                     <td>
-                      <div style={{ fontWeight: 600, color: '#ffffff' }}>
+                      <div style={{ fontWeight: 600, color: '#e6ebe8' }}>
                         {new Date(item.visitedAt).toLocaleDateString()}
                       </div>
-                      <div style={{ fontSize: '0.725rem', color: '#64748b' }}>
+                      <div style={{ fontSize: '0.725rem', color: '#6b7570' }}>
                         {new Date(item.visitedAt).toLocaleTimeString()}
                       </div>
                     </td>
@@ -585,7 +585,7 @@ export default function AdminAnalyticsPage() {
                         <span className={styles.devicePill}>
                           {item.deviceType || 'desktop'}
                         </span>
-                        <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+                        <span style={{ fontSize: '0.75rem', color: '#9ba5a0' }}>
                           {item.browser || 'Browser'} on {item.os || 'OS'}
                         </span>
                       </div>
@@ -614,13 +614,13 @@ export default function AdminAnalyticsPage() {
             </table>
           </div>
         ) : (
-          <div style={{ textAlign: 'center', padding: '3.5rem 1.5rem', color: '#94a3b8' }}>
-            <svg style={{ margin: '0 auto 0.75rem', color: '#64748b' }} width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <div style={{ textAlign: 'center', padding: '3.5rem 1.5rem', color: '#9ba5a0' }}>
+            <svg style={{ margin: '0 auto 0.75rem', color: '#6b7570' }} width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
             </svg>
-            <h4 style={{ color: '#ffffff', fontSize: '1.05rem', margin: 0 }}>No Telemetry Events Recorded</h4>
-            <p style={{ fontSize: '0.825rem', color: '#64748b', marginTop: '0.35rem' }}>
-              Traffic to root or stealth links (<code style={{ color: '#60a5fa' }}>/p/[hash]</code>) will log automatically.
+            <h4 style={{ color: '#e6ebe8', fontSize: '1.05rem', margin: 0 }}>No Telemetry Events Recorded</h4>
+            <p style={{ fontSize: '0.825rem', color: '#6b7570', marginTop: '0.35rem' }}>
+              Traffic to root or stealth links (<code style={{ color: '#34e0d0' }}>/p/[hash]</code>) will log automatically.
             </p>
           </div>
         )}
@@ -644,7 +644,7 @@ export default function AdminAnalyticsPage() {
         >
           <div
             style={{
-              background: '#0d1322',
+              background: '#0f1211',
               border: '1px solid rgba(255, 255, 255, 0.12)',
               borderRadius: '16px',
               maxWidth: '600px',
@@ -657,12 +657,12 @@ export default function AdminAnalyticsPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#e6ebe8', margin: 0 }}>
                 Telemetry Event Inspector
               </h3>
               <button
                 onClick={() => setSelectedLog(null)}
-                style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer' }}
+                style={{ background: 'transparent', border: 'none', color: '#9ba5a0', cursor: 'pointer' }}
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <line x1="18" y1="6" x2="6" y2="18" />
@@ -673,34 +673,34 @@ export default function AdminAnalyticsPage() {
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', fontSize: '0.825rem' }}>
               <div style={{ background: 'rgba(0,0,0,0.3)', padding: '0.75rem', borderRadius: '8px' }}>
-                <div style={{ color: '#64748b', fontSize: '0.7rem', textTransform: 'uppercase' }}>Target Profile</div>
-                <div style={{ color: '#60a5fa', fontWeight: 700, marginTop: '0.2rem' }}>/p/{selectedLog.profileHash || 'default'}</div>
+                <div style={{ color: '#6b7570', fontSize: '0.7rem', textTransform: 'uppercase' }}>Target Profile</div>
+                <div style={{ color: '#34e0d0', fontWeight: 700, marginTop: '0.2rem' }}>/p/{selectedLog.profileHash || 'default'}</div>
               </div>
               <div style={{ background: 'rgba(0,0,0,0.3)', padding: '0.75rem', borderRadius: '8px' }}>
-                <div style={{ color: '#64748b', fontSize: '0.7rem', textTransform: 'uppercase' }}>Visited At</div>
-                <div style={{ color: '#ffffff', marginTop: '0.2rem' }}>{new Date(selectedLog.visitedAt).toLocaleString()}</div>
+                <div style={{ color: '#6b7570', fontSize: '0.7rem', textTransform: 'uppercase' }}>Visited At</div>
+                <div style={{ color: '#e6ebe8', marginTop: '0.2rem' }}>{new Date(selectedLog.visitedAt).toLocaleString()}</div>
               </div>
               <div style={{ background: 'rgba(0,0,0,0.3)', padding: '0.75rem', borderRadius: '8px' }}>
-                <div style={{ color: '#64748b', fontSize: '0.7rem', textTransform: 'uppercase' }}>IP Address</div>
-                <div style={{ color: '#ffffff', fontFamily: 'monospace', marginTop: '0.2rem' }}>{selectedLog.ipAddress || '—'}</div>
+                <div style={{ color: '#6b7570', fontSize: '0.7rem', textTransform: 'uppercase' }}>IP Address</div>
+                <div style={{ color: '#e6ebe8', fontFamily: 'monospace', marginTop: '0.2rem' }}>{selectedLog.ipAddress || '—'}</div>
               </div>
               <div style={{ background: 'rgba(0,0,0,0.3)', padding: '0.75rem', borderRadius: '8px' }}>
-                <div style={{ color: '#64748b', fontSize: '0.7rem', textTransform: 'uppercase' }}>Location</div>
-                <div style={{ color: '#ffffff', marginTop: '0.2rem' }}>{selectedLog.city ? `${selectedLog.city}, ${selectedLog.country}` : selectedLog.country || 'Unknown'}</div>
+                <div style={{ color: '#6b7570', fontSize: '0.7rem', textTransform: 'uppercase' }}>Location</div>
+                <div style={{ color: '#e6ebe8', marginTop: '0.2rem' }}>{selectedLog.city ? `${selectedLog.city}, ${selectedLog.country}` : selectedLog.country || 'Unknown'}</div>
               </div>
               <div style={{ background: 'rgba(0,0,0,0.3)', padding: '0.75rem', borderRadius: '8px' }}>
-                <div style={{ color: '#64748b', fontSize: '0.7rem', textTransform: 'uppercase' }}>Device & Client</div>
-                <div style={{ color: '#ffffff', marginTop: '0.2rem' }}>{selectedLog.deviceType} • {selectedLog.browser} / {selectedLog.os}</div>
+                <div style={{ color: '#6b7570', fontSize: '0.7rem', textTransform: 'uppercase' }}>Device & Client</div>
+                <div style={{ color: '#e6ebe8', marginTop: '0.2rem' }}>{selectedLog.deviceType} • {selectedLog.browser} / {selectedLog.os}</div>
               </div>
               <div style={{ background: 'rgba(0,0,0,0.3)', padding: '0.75rem', borderRadius: '8px' }}>
-                <div style={{ color: '#64748b', fontSize: '0.7rem', textTransform: 'uppercase' }}>Screen Resolution</div>
-                <div style={{ color: '#ffffff', marginTop: '0.2rem' }}>{selectedLog.screenWidth && selectedLog.screenHeight ? `${selectedLog.screenWidth} x ${selectedLog.screenHeight}` : '—'}</div>
+                <div style={{ color: '#6b7570', fontSize: '0.7rem', textTransform: 'uppercase' }}>Screen Resolution</div>
+                <div style={{ color: '#e6ebe8', marginTop: '0.2rem' }}>{selectedLog.screenWidth && selectedLog.screenHeight ? `${selectedLog.screenWidth} x ${selectedLog.screenHeight}` : '—'}</div>
               </div>
             </div>
 
             <div style={{ background: 'rgba(0,0,0,0.4)', padding: '0.85rem', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.06)' }}>
-              <div style={{ color: '#64748b', fontSize: '0.7rem', textTransform: 'uppercase', marginBottom: '0.35rem' }}>Raw User Agent</div>
-              <div style={{ color: '#94a3b8', fontSize: '0.75rem', fontFamily: 'monospace', wordBreak: 'break-all', lineHeight: 1.4 }}>
+              <div style={{ color: '#6b7570', fontSize: '0.7rem', textTransform: 'uppercase', marginBottom: '0.35rem' }}>Raw User Agent</div>
+              <div style={{ color: '#9ba5a0', fontSize: '0.75rem', fontFamily: 'monospace', wordBreak: 'break-all', lineHeight: 1.4 }}>
                 {selectedLog.userAgent || 'No user agent provided'}
               </div>
             </div>

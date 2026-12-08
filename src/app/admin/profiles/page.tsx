@@ -385,9 +385,9 @@ export default function AdminProfilesPage() {
             position: 'fixed',
             bottom: '2rem',
             right: '2rem',
-            background: 'rgba(15, 23, 42, 0.95)',
-            border: '1px solid rgba(59, 130, 246, 0.4)',
-            color: '#93c5fd',
+            background: 'rgba(15, 18, 17, 0.95)',
+            border: '1px solid rgba(242, 210, 48, 0.4)',
+            color: '#8ff0e6',
             padding: '0.75rem 1.25rem',
             borderRadius: '10px',
             fontSize: '0.875rem',
@@ -409,11 +409,11 @@ export default function AdminProfilesPage() {
       {/* Header Banner */}
       <section style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.02em', margin: 0 }}>
+          <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#e6ebe8', letterSpacing: '-0.02em', margin: 0 }}>
             Profile Composition & Stealth Studio
           </h2>
-          <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginTop: '0.35rem', maxWidth: '650px', lineHeight: 1.5 }}>
-            Create tailored stealth URLs (<code style={{ color: '#60a5fa', background: 'rgba(59,130,246,0.1)', padding: '0.1rem 0.35rem', borderRadius: '4px' }}>/p/[hash]</code>), cherry-pick specific sections & accomplishments, and share direct stealth links with QR intelligence.
+          <p style={{ color: '#9ba5a0', fontSize: '0.9rem', marginTop: '0.35rem', maxWidth: '650px', lineHeight: 1.5 }}>
+            Create tailored stealth URLs (<code style={{ color: '#34e0d0', background: 'rgba(242, 210, 48,0.1)', padding: '0.1rem 0.35rem', borderRadius: '4px' }}>/p/[hash]</code>), cherry-pick specific sections & accomplishments, and share direct stealth links with QR intelligence.
           </p>
         </div>
         <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
@@ -429,26 +429,26 @@ export default function AdminProfilesPage() {
 
       {/* Overview Metric Cards */}
       <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
-        <div style={{ background: 'rgba(15, 23, 42, 0.6)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1.15rem' }}>
-          <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: '#64748b', fontWeight: 700, letterSpacing: '0.04em' }}>Total Stealth Profiles</span>
-          <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#ffffff', marginTop: '0.25rem' }}>{loading ? '—' : profiles.length}</div>
-          <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Distinct audience targets</span>
+        <div style={{ background: 'rgba(15, 18, 17, 0.6)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1.15rem' }}>
+          <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: '#6b7570', fontWeight: 700, letterSpacing: '0.04em' }}>Total Stealth Profiles</span>
+          <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#e6ebe8', marginTop: '0.25rem' }}>{loading ? '—' : profiles.length}</div>
+          <span style={{ fontSize: '0.75rem', color: '#9ba5a0' }}>Distinct audience targets</span>
         </div>
 
-        <div style={{ background: 'rgba(15, 23, 42, 0.6)', border: '1px solid rgba(16, 185, 129, 0.25)', borderRadius: '12px', padding: '1.15rem' }}>
-          <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: '#34d399', fontWeight: 700, letterSpacing: '0.04em' }}>Primary Public Profile</span>
-          <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#f1f5f9', marginTop: '0.25rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        <div style={{ background: 'rgba(15, 18, 17, 0.6)', border: '1px solid rgba(74, 222, 128, 0.25)', borderRadius: '12px', padding: '1.15rem' }}>
+          <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: '#4ade80', fontWeight: 700, letterSpacing: '0.04em' }}>Primary Public Profile</span>
+          <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#e6ebe8', marginTop: '0.25rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {loading ? '—' : defaultProfile ? defaultProfile.name : 'None assigned'}
           </div>
-          <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+          <span style={{ fontSize: '0.75rem', color: '#9ba5a0' }}>
             {defaultProfile ? `/p/${defaultProfile.hash}` : 'Set a default profile'}
           </span>
         </div>
 
-        <div style={{ background: 'rgba(15, 23, 42, 0.6)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1.15rem' }}>
-          <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: '#64748b', fontWeight: 700, letterSpacing: '0.04em' }}>Datasets Available</span>
-          <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#ffffff', marginTop: '0.25rem' }}>{loading ? '—' : datasets.length}</div>
-          <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Source CV documents</span>
+        <div style={{ background: 'rgba(15, 18, 17, 0.6)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1.15rem' }}>
+          <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: '#6b7570', fontWeight: 700, letterSpacing: '0.04em' }}>Datasets Available</span>
+          <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#e6ebe8', marginTop: '0.25rem' }}>{loading ? '—' : datasets.length}</div>
+          <span style={{ fontSize: '0.75rem', color: '#9ba5a0' }}>Source CV documents</span>
         </div>
       </section>
 
@@ -487,8 +487,8 @@ export default function AdminProfilesPage() {
 
       {/* Profiles Grid */}
       {loading ? (
-        <div style={{ textAlign: 'center', padding: '4rem 0', color: '#94a3b8' }}>
-          <div style={{ display: 'inline-block', width: '32px', height: '32px', border: '3px solid rgba(59,130,246,0.3)', borderTopColor: '#3b82f6', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+        <div style={{ textAlign: 'center', padding: '4rem 0', color: '#9ba5a0' }}>
+          <div style={{ display: 'inline-block', width: '32px', height: '32px', border: '3px solid rgba(242, 210, 48,0.3)', borderTopColor: '#f2d230', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
           <p style={{ marginTop: '0.75rem', fontSize: '0.875rem' }}>Loading stealth profiles...</p>
         </div>
       ) : filteredProfiles.length > 0 ? (
@@ -652,15 +652,15 @@ export default function AdminProfilesPage() {
           })}
         </section>
       ) : (
-        <section style={{ background: 'rgba(15, 23, 42, 0.5)', border: '1px dashed rgba(255, 255, 255, 0.1)', borderRadius: '16px', padding: '3.5rem 1.5rem', textAlign: 'center' }}>
-          <div style={{ width: '56px', height: '56px', borderRadius: '14px', background: 'rgba(59, 130, 246, 0.12)', color: '#60a5fa', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem' }}>
+        <section style={{ background: 'rgba(15, 18, 17, 0.5)', border: '1px dashed rgba(255, 255, 255, 0.1)', borderRadius: '16px', padding: '3.5rem 1.5rem', textAlign: 'center' }}>
+          <div style={{ width: '56px', height: '56px', borderRadius: '14px', background: 'rgba(242, 210, 48, 0.12)', color: '#34e0d0', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem' }}>
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
               <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
             </svg>
           </div>
-          <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>No Stealth Profiles Found</h3>
-          <p style={{ color: '#94a3b8', fontSize: '0.875rem', marginTop: '0.4rem', maxWidth: '440px', margin: '0.4rem auto 1.5rem' }}>
+          <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#e6ebe8', margin: 0 }}>No Stealth Profiles Found</h3>
+          <p style={{ color: '#9ba5a0', fontSize: '0.875rem', marginTop: '0.4rem', maxWidth: '440px', margin: '0.4rem auto 1.5rem' }}>
             {searchQuery ? `No profiles matching "${searchQuery}".` : 'Create tailored stealth profiles with customized section visibility and 8-character unique URLs.'}
           </p>
           <button onClick={openCreateModal} className={styles.primaryBtn}>
@@ -723,7 +723,7 @@ export default function AdminProfilesPage() {
               <div className={styles.formField}>
                 <label className={styles.formLabel}>
                   <span>Stealth Hash URL</span>
-                  <span style={{ fontSize: '0.725rem', color: '#94a3b8' }}>8-char URL-safe slug</span>
+                  <span style={{ fontSize: '0.725rem', color: '#9ba5a0' }}>8-char URL-safe slug</span>
                 </label>
                 <div className={styles.hashInputGroup}>
                   <input
@@ -742,8 +742,8 @@ export default function AdminProfilesPage() {
                     <span>Regenerate</span>
                   </button>
                 </div>
-                <span style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '0.2rem' }}>
-                  Target: <code style={{ color: '#93c5fd' }}>/p/{createForm.hash || '...'}</code>
+                <span style={{ fontSize: '0.75rem', color: '#6b7570', marginTop: '0.2rem' }}>
+                  Target: <code style={{ color: '#8ff0e6' }}>/p/{createForm.hash || '...'}</code>
                 </span>
               </div>
 
@@ -831,7 +831,7 @@ export default function AdminProfilesPage() {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={qrDataUrl} alt={`QR for ${qrModalProfile.name}`} width={240} height={240} style={{ display: 'block' }} />
                 ) : (
-                  <div style={{ width: 240, height: 240, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#64748b' }}>
+                  <div style={{ width: 240, height: 240, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6b7570' }}>
                     Generating QR...
                   </div>
                 )}
@@ -884,7 +884,7 @@ export default function AdminProfilesPage() {
               <div>
                 <h3 className={styles.modalTitle}>Resolved Profile Preview</h3>
                 <p className={styles.modalSubtitle}>
-                  Simulating production payload for stealth URL: <code style={{ color: '#60a5fa' }}>/p/{previewProfile.hash}</code>
+                  Simulating production payload for stealth URL: <code style={{ color: '#34e0d0' }}>/p/{previewProfile.hash}</code>
                 </p>
               </div>
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
@@ -912,8 +912,8 @@ export default function AdminProfilesPage() {
             </div>
 
             {previewLoading ? (
-              <div style={{ textAlign: 'center', padding: '3rem 0', color: '#94a3b8' }}>
-                <div style={{ display: 'inline-block', width: '28px', height: '28px', border: '3px solid rgba(59,130,246,0.3)', borderTopColor: '#3b82f6', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+              <div style={{ textAlign: 'center', padding: '3rem 0', color: '#9ba5a0' }}>
+                <div style={{ display: 'inline-block', width: '28px', height: '28px', border: '3px solid rgba(242, 210, 48,0.3)', borderTopColor: '#f2d230', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
                 <p style={{ marginTop: '0.5rem', fontSize: '0.85rem' }}>Resolving profile sections and filtered items...</p>
               </div>
             ) : previewData ? (
@@ -926,7 +926,7 @@ export default function AdminProfilesPage() {
                   <div className={styles.previewCandidateDetails}>
                     <span className={styles.previewCandidateName}>{previewData.basics?.name || 'Yonatan Elias'}</span>
                     <span className={styles.previewCandidateHeadline}>{previewData.basics?.headline || 'AI Systems Engineer & Full-Stack Architect'}</span>
-                    <span style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                    <span style={{ fontSize: '0.75rem', color: '#6b7570' }}>
                       {previewData.basics?.email} • {previewData.basics?.location}
                     </span>
                   </div>
@@ -940,11 +940,11 @@ export default function AdminProfilesPage() {
                         <div className={styles.previewSectionHeader}>
                           <span className={styles.previewSectionTitle}>
                             <span>{sec.title}</span>
-                            <span style={{ fontSize: '0.7rem', color: '#94a3b8', background: 'rgba(255,255,255,0.06)', padding: '0.1rem 0.4rem', borderRadius: '4px' }}>
+                            <span style={{ fontSize: '0.7rem', color: '#9ba5a0', background: 'rgba(255,255,255,0.06)', padding: '0.1rem 0.4rem', borderRadius: '4px' }}>
                               {sec.type}
                             </span>
                           </span>
-                          <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+                          <span style={{ fontSize: '0.75rem', color: '#9ba5a0' }}>
                             {sec.items?.length || 0} items cherry-picked
                           </span>
                         </div>
@@ -958,12 +958,12 @@ export default function AdminProfilesPage() {
                               return (
                                 <div key={it.id} className={styles.previewItemRow}>
                                   <span style={{ fontWeight: 600 }}>{title}</span>
-                                  <span style={{ color: '#94a3b8' }}>{sub}</span>
+                                  <span style={{ color: '#9ba5a0' }}>{sub}</span>
                                 </div>
                               );
                             })
                           ) : (
-                            <span style={{ fontSize: '0.8rem', color: '#64748b', fontStyle: 'italic' }}>
+                            <span style={{ fontSize: '0.8rem', color: '#6b7570', fontStyle: 'italic' }}>
                               No items selected for this section.
                             </span>
                           )}
@@ -971,7 +971,7 @@ export default function AdminProfilesPage() {
                       </div>
                     ))
                   ) : (
-                    <div style={{ textAlign: 'center', padding: '1.5rem', color: '#94a3b8', fontStyle: 'italic' }}>
+                    <div style={{ textAlign: 'center', padding: '1.5rem', color: '#9ba5a0', fontStyle: 'italic' }}>
                       No sections enabled on this profile.
                     </div>
                   )}

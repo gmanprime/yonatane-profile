@@ -3,12 +3,14 @@
    ========================================================================== */
 
 .loginRoot {
+  font-family: var(--a-sans);
+  color: var(--a-text);
   min-height: 100vh;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 20%, #111827 0%, #070a12 80%);
+  background: radial-gradient(circle at 50% 20%, var(--a-surface) 0%, var(--a-bg) 80%);
   padding: 1.5rem;
   position: relative;
   overflow: hidden;
@@ -20,7 +22,7 @@
   width: 500px;
   height: 500px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+  background: radial-gradient(circle, rgba(242, 210, 48, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
   top: -100px;
   left: 50%;
   transform: translateX(-50%);
@@ -30,7 +32,7 @@
 .loginCard {
   width: 100%;
   max-width: 440px;
-  background: linear-gradient(180deg, rgba(20, 28, 48, 0.85) 0%, rgba(13, 19, 34, 0.95) 100%);
+  background: linear-gradient(180deg, rgba(15, 18, 17, 0.85) 0%, rgba(15, 18, 17, 0.95) 100%);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 16px;
   padding: 2.5rem 2.25rem;
@@ -62,28 +64,28 @@
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  background: var(--a-accent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: var(--a-on-accent);
   font-weight: 800;
   font-size: 1.35rem;
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 8px 20px rgba(242, 210, 48, 0.4);
   margin-bottom: 1.25rem;
 }
 
 .cardTitle {
   font-size: 1.45rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--a-text);
   letter-spacing: -0.02em;
   margin-bottom: 0.35rem;
 }
 
 .cardSubtitle {
   font-size: 0.88rem;
-  color: #94a3b8;
+  color: var(--a-muted);
 }
 
 /* Alerts */
@@ -101,9 +103,9 @@
 }
 
 .alertSuccess {
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #6ee7b7;
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  color: var(--a-ok-soft);
   padding: 0.75rem 1rem;
   border-radius: 8px;
   font-size: 0.85rem;
@@ -128,10 +130,10 @@
   gap: 0.75rem;
   width: 100%;
   padding: 0.8rem 1rem;
-  background: rgba(59, 130, 246, 0.08);
-  border: 1px solid rgba(59, 130, 246, 0.25);
+  background: rgba(242, 210, 48, 0.08);
+  border: 1px solid rgba(242, 210, 48, 0.25);
   border-radius: 9px;
-  color: #93c5fd;
+  color: var(--a-info-soft);
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
@@ -139,9 +141,9 @@
 }
 
 .passkeyButton:hover:not(:disabled) {
-  background: rgba(59, 130, 246, 0.16);
-  border-color: rgba(59, 130, 246, 0.45);
-  color: #bfdbfe;
+  background: rgba(242, 210, 48, 0.16);
+  border-color: rgba(242, 210, 48, 0.45);
+  color: var(--a-info-soft);
   transform: translateY(-1px);
 }
 
@@ -150,7 +152,7 @@
   display: flex;
   align-items: center;
   margin: 1.5rem 0;
-  color: #64748b;
+  color: var(--a-faint);
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -184,7 +186,7 @@
 .fieldLabel {
   font-size: 0.82rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--a-text-2);
 }
 
 .inputWrapper {
@@ -196,19 +198,19 @@
 .input {
   width: 100%;
   padding: 0.75rem 1rem;
-  background: #090e1b;
+  background: var(--a-bg);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 8px;
-  color: #ffffff;
+  color: var(--a-text);
   font-size: 0.92rem;
   transition: all 0.15s ease;
   outline: none;
 }
 
 .input:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
-  background: #0d1424;
+  border-color: var(--a-accent);
+  box-shadow: 0 0 0 3px rgba(242, 210, 48, 0.25);
+  background: var(--a-surface);
 }
 
 .inputError {
@@ -220,7 +222,7 @@
   right: 0.75rem;
   background: transparent;
   border: none;
-  color: #64748b;
+  color: var(--a-faint);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -230,7 +232,7 @@
 }
 
 .passwordToggle:hover {
-  color: #cbd5e1;
+  color: var(--a-text-2);
 }
 
 .errorMessage {
@@ -247,21 +249,22 @@
   width: 100%;
   padding: 0.85rem 1rem;
   margin-top: 0.5rem;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  background: var(--a-accent-strong);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
-  color: #ffffff;
+  color: var(--a-on-accent);
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.18s ease;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 4px 14px rgba(242, 210, 48, 0.35);
 }
 
 .submitButton:hover:not(:disabled) {
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
+  background: var(--a-accent);
+  box-shadow: 0 6px 18px rgba(242, 210, 48, 0.45);
   transform: translateY(-1px);
+  color: var(--a-on-accent);
 }
 
 .submitButton:disabled {
@@ -283,7 +286,7 @@
   justify-content: space-between;
   background: transparent;
   border: none;
-  color: #64748b;
+  color: var(--a-faint);
   font-size: 0.78rem;
   font-weight: 500;
   cursor: pointer;
@@ -292,7 +295,7 @@
 }
 
 .emergencyToggle:hover {
-  color: #94a3b8;
+  color: var(--a-muted);
 }
 
 .emergencyToggleLabel {
@@ -304,7 +307,7 @@
 .emergencyPanel {
   margin-top: 0.85rem;
   padding: 1rem;
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(15, 18, 17, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 8px;
   animation: fadeIn 0.25s ease-out;
@@ -312,7 +315,7 @@
 
 .emergencyHint {
   font-size: 0.74rem;
-  color: #94a3b8;
+  color: var(--a-muted);
   margin: 0 0 0.75rem 0;
   line-height: 1.4;
 }
@@ -330,12 +333,12 @@
 
 .totpInput {
   flex: 1;
-  background: #080c16;
+  background: var(--a-bg);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 6px;
   padding: 0.55rem 0.75rem;
-  color: #f8fafc;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: var(--a-text);
+  font-family: var(--a-mono);
   font-size: 1rem;
   letter-spacing: 0.2em;
   text-align: center;
@@ -344,8 +347,8 @@
 }
 
 .totpInput:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+  border-color: var(--a-accent);
+  box-shadow: 0 0 0 2px rgba(242, 210, 48, 0.2);
 }
 
 .emergencySubmitBtn {
@@ -353,9 +356,9 @@
   align-items: center;
   justify-content: center;
   padding: 0.55rem 0.85rem;
-  background: rgba(59, 130, 246, 0.15);
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  color: #93c5fd;
+  background: rgba(242, 210, 48, 0.15);
+  border: 1px solid rgba(242, 210, 48, 0.3);
+  color: var(--a-info-soft);
   border-radius: 6px;
   font-size: 0.78rem;
   font-weight: 600;
@@ -365,9 +368,9 @@
 }
 
 .emergencySubmitBtn:hover:not(:disabled) {
-  background: rgba(59, 130, 246, 0.25);
-  border-color: rgba(59, 130, 246, 0.5);
-  color: #ffffff;
+  background: rgba(242, 210, 48, 0.25);
+  border-color: rgba(242, 210, 48, 0.5);
+  color: var(--a-text);
 }
 
 .emergencySubmitBtn:disabled {
@@ -380,7 +383,7 @@
   width: 18px;
   height: 18px;
   border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #ffffff;
+  border-top-color: var(--a-text);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
@@ -396,19 +399,19 @@
   margin-top: 2rem;
   text-align: center;
   font-size: 0.8rem;
-  color: #64748b;
+  color: var(--a-faint);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
 .backLink {
-  color: #94a3b8;
+  color: var(--a-muted);
   text-decoration: none;
   font-weight: 500;
   transition: color 0.15s ease;
 }
 
 .backLink:hover {
-  color: #60a5fa;
+  color: var(--a-info);
 }

@@ -25,7 +25,7 @@
    Filter & Control Bar
    -------------------------------------------------------------------------- */
 .filterBarCard {
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(15, 18, 17, 0.65);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
@@ -56,7 +56,7 @@
 .datePill {
   background: transparent;
   border: none;
-  color: #94a3b8;
+  color: var(--a-muted);
   padding: 0.4rem 0.85rem;
   border-radius: 6px;
   font-size: 0.8rem;
@@ -66,13 +66,13 @@
 }
 
 .datePill:hover {
-  color: #ffffff;
+  color: var(--a-text);
   background: rgba(255, 255, 255, 0.05);
 }
 
 .datePillActive {
-  background: rgba(59, 130, 246, 0.2);
-  color: #60a5fa;
+  background: rgba(242, 210, 48, 0.2);
+  color: var(--a-info);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
@@ -88,7 +88,7 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
   padding: 0.55rem 0.85rem;
-  color: #ffffff;
+  color: var(--a-text);
   font-size: 0.825rem;
   font-weight: 500;
   cursor: pointer;
@@ -97,8 +97,8 @@
 }
 
 .profileSelect:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  border-color: var(--a-accent);
+  box-shadow: 0 0 0 3px rgba(242, 210, 48, 0.15);
 }
 
 .searchFieldWrapper {
@@ -112,7 +112,7 @@
 .searchIcon {
   position: absolute;
   left: 0.8rem;
-  color: #64748b;
+  color: var(--a-faint);
   pointer-events: none;
 }
 
@@ -122,15 +122,15 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
   padding: 0.55rem 0.85rem 0.55rem 2.3rem;
-  color: #ffffff;
+  color: var(--a-text);
   font-size: 0.825rem;
   outline: none;
   transition: all 0.2s ease;
 }
 
 .searchInput:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  border-color: var(--a-accent);
+  box-shadow: 0 0 0 3px rgba(242, 210, 48, 0.15);
   background: rgba(0, 0, 0, 0.5);
 }
 
@@ -142,7 +142,7 @@
   padding-top: 0.75rem;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   font-size: 0.825rem;
-  color: #94a3b8;
+  color: var(--a-muted);
 }
 
 .dateInput {
@@ -150,7 +150,7 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 6px;
   padding: 0.4rem 0.65rem;
-  color: #ffffff;
+  color: var(--a-text);
   font-size: 0.8rem;
   outline: none;
   color-scheme: dark;
@@ -166,7 +166,7 @@
 }
 
 .kpiCard {
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(15, 18, 17, 0.65);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 12px;
@@ -180,7 +180,7 @@
 }
 
 .kpiCard:hover {
-  border-color: rgba(59, 130, 246, 0.3);
+  border-color: rgba(242, 210, 48, 0.3);
   transform: translateY(-2px);
 }
 
@@ -195,7 +195,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #64748b;
+  color: var(--a-faint);
 }
 
 .kpiIconBox {
@@ -208,18 +208,18 @@
 }
 
 .kpiIconBlue {
-  background: rgba(59, 130, 246, 0.15);
-  color: #60a5fa;
+  background: rgba(242, 210, 48, 0.15);
+  color: var(--a-info);
 }
 
 .kpiIconEmerald {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
+  background: rgba(74, 222, 128, 0.15);
+  color: var(--a-ok);
 }
 
 .kpiIconPurple {
-  background: rgba(139, 92, 246, 0.15);
-  color: #c4b5fd;
+  background: rgba(242, 210, 48, 0.15);
+  color: var(--a-info-soft);
 }
 
 .kpiIconAmber {
@@ -230,14 +230,14 @@
 .kpiValue {
   font-size: 1.85rem;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--a-text);
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
 
 .kpiSubtext {
   font-size: 0.775rem;
-  color: #94a3b8;
+  color: var(--a-muted);
   display: flex;
   align-items: center;
   gap: 0.35rem;
@@ -253,7 +253,7 @@
 }
 
 .chartCard {
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(15, 18, 17, 0.65);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
@@ -274,7 +274,7 @@
 .chartCardTitle {
   font-size: 1rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--a-text);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -305,20 +305,22 @@
 .histogramBar {
   width: 100%;
   max-width: 32px;
-  background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+  background: var(--a-accent);
   border-radius: 4px 4px 0 0;
   transition: all 0.25s ease;
   position: relative;
+  color: var(--a-on-accent);
 }
 
 .histogramBar:hover {
-  background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
-  box-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
+  background: linear-gradient(180deg, var(--a-info) 0%, var(--a-accent-strong) 100%);
+  box-shadow: 0 0 12px rgba(242, 210, 48, 0.5);
+  color: var(--a-on-accent);
 }
 
 .histogramDateLabel {
   font-size: 0.7rem;
-  color: #64748b;
+  color: var(--a-faint);
   white-space: nowrap;
   font-family: var(--font-geist-mono), monospace;
 }
@@ -345,7 +347,7 @@
 
 .distItemName {
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--a-text-2);
   display: flex;
   align-items: center;
   gap: 0.4rem;
@@ -353,7 +355,7 @@
 
 .distItemCount {
   font-weight: 700;
-  color: #ffffff;
+  color: var(--a-text);
   font-family: var(--font-geist-mono), monospace;
 }
 
@@ -367,24 +369,26 @@
 
 .distFill {
   height: 100%;
-  background: linear-gradient(90deg, #2563eb 0%, #38bdf8 100%);
+  background: linear-gradient(90deg, var(--a-accent-strong) 0%, var(--a-info) 100%);
   border-radius: 9999px;
   transition: width 0.4s ease-out;
+  color: var(--a-on-accent);
 }
 
 .distFillEmerald {
-  background: linear-gradient(90deg, #059669 0%, #34d399 100%);
+  background: linear-gradient(90deg, var(--a-ok) 0%, var(--a-ok) 100%);
 }
 
 .distFillPurple {
-  background: linear-gradient(90deg, #7c3aed 0%, #c084fc 100%);
+  background: linear-gradient(90deg, var(--a-accent-deep) 0%, var(--a-info) 100%);
+  color: var(--a-on-accent);
 }
 
 /* --------------------------------------------------------------------------
    Detailed Telemetry Access Logs Table
    -------------------------------------------------------------------------- */
 .tableContainer {
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(15, 18, 17, 0.65);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
@@ -413,8 +417,8 @@
 }
 
 .telemetryTable th {
-  background: rgba(30, 41, 59, 0.5);
-  color: #94a3b8;
+  background: rgba(30, 36, 34, 0.5);
+  color: var(--a-muted);
   font-weight: 700;
   font-size: 0.725rem;
   text-transform: uppercase;
@@ -427,7 +431,7 @@
 .telemetryTable td {
   padding: 0.9rem 1.25rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  color: #cbd5e1;
+  color: var(--a-text-2);
   vertical-align: middle;
 }
 
@@ -439,9 +443,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  background: rgba(59, 130, 246, 0.15);
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  color: #93c5fd;
+  background: rgba(242, 210, 48, 0.15);
+  border: 1px solid rgba(242, 210, 48, 0.3);
+  color: var(--a-info-soft);
   font-family: var(--font-geist-mono), monospace;
   font-size: 0.75rem;
   font-weight: 600;
@@ -462,13 +466,13 @@
 .ipCell {
   font-family: var(--font-geist-mono), monospace;
   font-size: 0.775rem;
-  color: #64748b;
+  color: var(--a-faint);
   cursor: pointer;
   transition: color 0.15s ease;
 }
 
 .ipCell:hover {
-  color: #93c5fd;
+  color: var(--a-info-soft);
 }
 
 /* --------------------------------------------------------------------------
@@ -478,30 +482,31 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-  color: #ffffff;
+  background: var(--a-accent-strong);
+  color: var(--a-on-accent);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 8px;
   padding: 0.55rem 1.1rem;
   font-size: 0.825rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 4px 12px rgba(242, 210, 48, 0.25);
   transition: all 0.2s ease;
   text-decoration: none;
 }
 
 .primaryBtn:hover {
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  background: var(--a-accent);
   transform: translateY(-1px);
+  color: var(--a-on-accent);
 }
 
 .secondaryBtn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(30, 41, 59, 0.6);
-  color: #cbd5e1;
+  background: rgba(30, 36, 34, 0.6);
+  color: var(--a-text-2);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 8px;
   padding: 0.55rem 0.95rem;
@@ -513,8 +518,8 @@
 }
 
 .secondaryBtn:hover {
-  background: rgba(51, 65, 85, 0.7);
-  color: #ffffff;
+  background: rgba(30, 36, 34, 0.7);
+  color: var(--a-text);
   border-color: rgba(255, 255, 255, 0.15);
 }
 

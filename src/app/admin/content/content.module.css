@@ -43,26 +43,26 @@
 .searchIcon {
   position: absolute;
   left: 0.9rem;
-  color: #64748b;
+  color: var(--a-faint);
   pointer-events: none;
 }
 
 .searchInput {
   width: 100%;
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(15, 18, 17, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 9px;
   padding: 0.65rem 1rem 0.65rem 2.5rem;
-  color: #ffffff;
+  color: var(--a-text);
   font-size: 0.875rem;
   transition: all 0.2s ease;
 }
 
 .searchInput:focus {
   outline: none;
-  border-color: #3b82f6;
-  background: rgba(15, 23, 42, 0.9);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+  border-color: var(--a-accent);
+  background: rgba(15, 18, 17, 0.9);
+  box-shadow: 0 0 0 3px rgba(242, 210, 48, 0.18);
 }
 
 .actionButtons {
@@ -76,31 +76,32 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-  color: #ffffff;
+  background: var(--a-accent-strong);
+  color: var(--a-on-accent);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 8px;
   padding: 0.65rem 1.15rem;
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 4px 12px rgba(242, 210, 48, 0.25);
   transition: all 0.2s ease;
   text-decoration: none;
 }
 
 .primaryButton:hover {
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  background: var(--a-accent);
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 6px 16px rgba(242, 210, 48, 0.35);
+  color: var(--a-on-accent);
 }
 
 .secondaryButton {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(30, 41, 59, 0.6);
-  color: #cbd5e1;
+  background: rgba(30, 36, 34, 0.6);
+  color: var(--a-text-2);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 8px;
   padding: 0.65rem 1rem;
@@ -112,8 +113,8 @@
 }
 
 .secondaryButton:hover {
-  background: rgba(51, 65, 85, 0.7);
-  color: #ffffff;
+  background: rgba(30, 36, 34, 0.7);
+  color: var(--a-text);
   border-color: rgba(255, 255, 255, 0.15);
 }
 
@@ -127,7 +128,7 @@
 }
 
 .datasetCard {
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(15, 18, 17, 0.65);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 14px;
@@ -141,14 +142,14 @@
 }
 
 .datasetCard:hover {
-  border-color: rgba(59, 130, 246, 0.3);
+  border-color: rgba(242, 210, 48, 0.3);
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.5), 0 0 16px -4px rgba(59, 130, 246, 0.1);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.5), 0 0 16px -4px rgba(242, 210, 48, 0.1);
 }
 
 .datasetCardPrimary {
-  border-color: rgba(16, 185, 129, 0.35);
-  background: linear-gradient(180deg, rgba(16, 185, 129, 0.04) 0%, rgba(15, 23, 42, 0.7) 100%);
+  border-color: rgba(74, 222, 128, 0.35);
+  background: linear-gradient(180deg, rgba(74, 222, 128, 0.04) 0%, rgba(15, 18, 17, 0.7) 100%);
 }
 
 .datasetCardHeader {
@@ -167,7 +168,7 @@
 .datasetName {
   font-size: 1.125rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--a-text);
   letter-spacing: -0.01em;
   margin: 0;
   display: flex;
@@ -177,16 +178,16 @@
 
 .datasetSubtitle {
   font-size: 0.8rem;
-  color: #94a3b8;
+  color: var(--a-muted);
 }
 
 .primaryBadge {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  background: rgba(16, 185, 129, 0.15);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #34d399;
+  background: rgba(74, 222, 128, 0.15);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  color: var(--a-ok);
   font-size: 0.7rem;
   font-weight: 600;
   padding: 0.2rem 0.55rem;
@@ -212,7 +213,7 @@
 
 .statLabel {
   font-size: 0.7rem;
-  color: #64748b;
+  color: var(--a-faint);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-weight: 600;
@@ -221,7 +222,7 @@
 .statValue {
   font-size: 1rem;
   font-weight: 700;
-  color: #e2e8f0;
+  color: var(--a-text);
 }
 
 .sectionTags {
@@ -236,7 +237,7 @@
   gap: 0.3rem;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  color: #cbd5e1;
+  color: var(--a-text-2);
   font-size: 0.75rem;
   padding: 0.25rem 0.6rem;
   border-radius: 6px;
@@ -260,7 +261,7 @@
 .iconButton {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  color: #94a3b8;
+  color: var(--a-muted);
   border-radius: 7px;
   width: 32px;
   height: 32px;
@@ -273,7 +274,7 @@
 
 .iconButton:hover {
   background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  color: var(--a-text);
 }
 
 .iconButtonDanger:hover {
@@ -299,7 +300,7 @@
 }
 
 .modalDialog {
-  background: #0d1322;
+  background: var(--a-surface);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 16px;
   max-width: 680px;
@@ -324,19 +325,19 @@
 .modalTitle {
   font-size: 1.35rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--a-text);
   margin-bottom: 0.25rem;
 }
 
 .modalSubtitle {
   font-size: 0.85rem;
-  color: #94a3b8;
+  color: var(--a-muted);
 }
 
 .closeButton {
   background: transparent;
   border: none;
-  color: #64748b;
+  color: var(--a-faint);
   cursor: pointer;
   padding: 0.25rem;
   border-radius: 6px;
@@ -347,14 +348,14 @@
 }
 
 .closeButton:hover {
-  color: #ffffff;
+  color: var(--a-text);
   background: rgba(255, 255, 255, 0.08);
 }
 
 .dropzone {
-  border: 2px dashed rgba(59, 130, 246, 0.35);
+  border: 2px dashed rgba(242, 210, 48, 0.35);
   border-radius: 14px;
-  background: rgba(30, 41, 59, 0.3);
+  background: rgba(30, 36, 34, 0.3);
   padding: 2.5rem 1.5rem;
   display: flex;
   flex-direction: column;
@@ -367,8 +368,8 @@
 }
 
 .dropzoneActive {
-  border-color: #3b82f6;
-  background: rgba(59, 130, 246, 0.08);
+  border-color: var(--a-accent);
+  background: rgba(242, 210, 48, 0.08);
   transform: scale(1.01);
 }
 
@@ -376,8 +377,8 @@
   width: 52px;
   height: 52px;
   border-radius: 12px;
-  background: rgba(59, 130, 246, 0.12);
-  color: #60a5fa;
+  background: rgba(242, 210, 48, 0.12);
+  color: var(--a-info);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -386,12 +387,12 @@
 .dropzoneTitle {
   font-size: 1rem;
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--a-text);
 }
 
 .dropzoneText {
   font-size: 0.8rem;
-  color: #94a3b8;
+  color: var(--a-muted);
 }
 
 .dropzoneActions {
@@ -403,9 +404,9 @@
 }
 
 .sampleBadgeBtn {
-  background: rgba(139, 92, 246, 0.15);
-  border: 1px solid rgba(139, 92, 246, 0.3);
-  color: #c4b5fd;
+  background: rgba(242, 210, 48, 0.15);
+  border: 1px solid rgba(242, 210, 48, 0.3);
+  color: var(--a-info-soft);
   border-radius: 9999px;
   padding: 0.35rem 0.85rem;
   font-size: 0.75rem;
@@ -418,16 +419,16 @@
 }
 
 .sampleBadgeBtn:hover {
-  background: rgba(139, 92, 246, 0.25);
-  color: #ffffff;
-  border-color: rgba(139, 92, 246, 0.5);
+  background: rgba(242, 210, 48, 0.25);
+  color: var(--a-text);
+  border-color: rgba(242, 210, 48, 0.5);
 }
 
 /* --------------------------------------------------------------------------
    Validation Preview Section
    -------------------------------------------------------------------------- */
 .previewContainer {
-  background: rgba(15, 23, 42, 0.8);
+  background: rgba(15, 18, 17, 0.8);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   padding: 1.25rem;
@@ -445,7 +446,7 @@
 .previewTitle {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--a-text);
   display: flex;
   align-items: center;
   gap: 0.45rem;
@@ -456,8 +457,8 @@
   font-weight: 700;
   padding: 0.2rem 0.55rem;
   border-radius: 4px;
-  background: rgba(59, 130, 246, 0.2);
-  color: #60a5fa;
+  background: rgba(242, 210, 48, 0.2);
+  color: var(--a-info);
   text-transform: uppercase;
 }
 
@@ -476,14 +477,14 @@
 
 .previewBoxLabel {
   font-size: 0.7rem;
-  color: #64748b;
+  color: var(--a-faint);
   text-transform: uppercase;
   margin-bottom: 0.25rem;
 }
 
 .previewBoxValue {
   font-size: 0.875rem;
-  color: #f1f5f9;
+  color: var(--a-text);
   font-weight: 500;
   word-break: break-word;
 }
@@ -497,7 +498,7 @@
 .inputLabel {
   font-size: 0.8rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--a-text-2);
 }
 
 .textInput {
@@ -505,15 +506,15 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
   padding: 0.65rem 0.85rem;
-  color: #ffffff;
+  color: var(--a-text);
   font-size: 0.875rem;
   transition: all 0.2s ease;
 }
 
 .textInput:focus {
   outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+  border-color: var(--a-accent);
+  box-shadow: 0 0 0 3px rgba(242, 210, 48, 0.18);
 }
 
 .alertError {
@@ -529,9 +530,9 @@
 }
 
 .alertSuccess {
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #6ee7b7;
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  color: var(--a-ok-soft);
   padding: 0.75rem 1rem;
   border-radius: 8px;
   font-size: 0.85rem;
@@ -547,24 +548,24 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-  color: #ffffff;
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: var(--a-accent-deep);
+  color: var(--a-on-accent);
+  border: 1px solid rgba(52, 224, 208, 0.3);
   border-radius: 8px;
   padding: 0.65rem 1.15rem;
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+  box-shadow: 0 4px 14px rgba(52, 224, 208, 0.25);
   transition: all 0.2s ease;
   text-decoration: none;
 }
 
 .syncButton:hover {
-  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, var(--a-info) 0%, var(--a-accent-deep) 100%);
+  color: var(--a-on-accent);
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
+  box-shadow: 0 6px 18px rgba(52, 224, 208, 0.35);
 }
 
 .syncCardsList {
@@ -577,7 +578,7 @@
 }
 
 .syncCard {
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(15, 18, 17, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
   padding: 1rem 1.25rem;
@@ -589,8 +590,8 @@
 }
 
 .syncCard:hover {
-  border-color: rgba(56, 189, 248, 0.3);
-  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(52, 224, 208, 0.3);
+  background: rgba(15, 18, 17, 0.85);
   transform: translateY(-1px);
 }
 
@@ -604,7 +605,7 @@
 .syncCardTitle {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--a-text);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -615,13 +616,13 @@
   align-items: center;
   gap: 0.75rem;
   font-size: 0.775rem;
-  color: #94a3b8;
+  color: var(--a-muted);
 }
 
 .syncCardSlug {
-  font-family: monospace;
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.1);
+  font-family: var(--a-mono);
+  color: var(--a-info);
+  background: rgba(52, 224, 208, 0.1);
   padding: 0.1rem 0.4rem;
   border-radius: 4px;
 }
@@ -635,9 +636,9 @@
 }
 
 .syncCardBadgePublic {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  background: rgba(74, 222, 128, 0.15);
+  color: var(--a-ok);
+  border: 1px solid rgba(74, 222, 128, 0.3);
 }
 
 .syncCardBadgeLocked {

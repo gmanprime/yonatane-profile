@@ -66,3 +66,30 @@ html.lenis body {
 .lenis.lenis-stopped {
   overflow: clip;
 }
+
+/* --------------------------------------------------------------------------
+   Admin design tokens. Same palette as the public oscilloscope site
+   (osc.module.css), tuned for a dense, calm working UI.
+   -------------------------------------------------------------------------- */
+:root {
+  --a-bg: #0a0c0b;
+  --a-surface: #0f1211;
+  --a-surface-2: #161b19;
+  --a-line: rgba(255, 255, 255, 0.08);
+  --a-line-strong: #2d3538;
+  --a-text: #e6ebe8;
+  --a-text-2: #c4ccc8;
+  --a-muted: #9ba5a0;
+  --a-faint: #6b7570;
+  --a-accent: #f2d230;
+  --a-accent-strong: #e3c21f;
+  --a-accent-deep: #c9a90f;
+  --a-on-accent: #14130a;
+  --a-info: #34e0d0;
+  --a-info-soft: #8ff0e6;
+  --a-ok: #4ade80;
+  --a-ok-soft: #86efac;
+  --a-radius: 8px;
+  --a-mono: var(--font-geist-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --a-sans: var(--font-geist-sans), system-ui, -apple-system, 'Segoe UI', sans-serif;
+}

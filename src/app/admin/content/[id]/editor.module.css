@@ -46,16 +46,16 @@
   width: 38px;
   height: 38px;
   border-radius: 9px;
-  background: rgba(30, 41, 59, 0.6);
+  background: rgba(30, 36, 34, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #94a3b8;
+  color: var(--a-muted);
   transition: all 0.2s ease;
   text-decoration: none;
 }
 
 .backLink:hover {
-  background: rgba(51, 65, 85, 0.8);
-  color: #ffffff;
+  background: rgba(30, 36, 34, 0.8);
+  color: var(--a-text);
   border-color: rgba(255, 255, 255, 0.18);
 }
 
@@ -66,7 +66,7 @@
   padding: 0.35rem 0.6rem;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--a-text);
   letter-spacing: -0.02em;
   transition: all 0.2s ease;
 }
@@ -78,9 +78,9 @@
 
 .datasetNameInput:focus {
   outline: none;
-  border-color: #3b82f6;
-  background: rgba(15, 23, 42, 0.8);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  border-color: var(--a-accent);
+  background: rgba(15, 18, 17, 0.8);
+  box-shadow: 0 0 0 3px rgba(242, 210, 48, 0.15);
 }
 
 .headerActions {
@@ -104,7 +104,7 @@
 .tabButton {
   background: transparent;
   border: 1px solid transparent;
-  color: #94a3b8;
+  color: var(--a-muted);
   padding: 0.6rem 1.2rem;
   border-radius: 8px;
   font-size: 0.875rem;
@@ -117,19 +117,19 @@
 }
 
 .tabButton:hover {
-  color: #ffffff;
+  color: var(--a-text);
   background: rgba(255, 255, 255, 0.04);
 }
 
 .tabButtonActive {
-  background: rgba(59, 130, 246, 0.15);
-  border-color: rgba(59, 130, 246, 0.3);
-  color: #60a5fa;
+  background: rgba(242, 210, 48, 0.15);
+  border-color: rgba(242, 210, 48, 0.3);
+  color: var(--a-info);
 }
 
 .tabBadge {
   background: rgba(255, 255, 255, 0.1);
-  color: #cbd5e1;
+  color: var(--a-text-2);
   font-size: 0.7rem;
   padding: 0.15rem 0.45rem;
   border-radius: 9999px;
@@ -140,7 +140,7 @@
    Cards & Layouts
    -------------------------------------------------------------------------- */
 .card {
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(15, 18, 17, 0.65);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
@@ -161,7 +161,7 @@
 .cardTitle {
   font-size: 1.15rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--a-text);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -170,7 +170,7 @@
 
 .cardSubtitle {
   font-size: 0.85rem;
-  color: #94a3b8;
+  color: var(--a-muted);
   margin-top: 0.25rem;
 }
 
@@ -193,7 +193,7 @@
 .label {
   font-size: 0.8rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--a-text-2);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -204,7 +204,7 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
   padding: 0.65rem 0.85rem;
-  color: #ffffff;
+  color: var(--a-text);
   font-size: 0.875rem;
   transition: all 0.2s ease;
   width: 100%;
@@ -212,8 +212,8 @@
 
 .input:focus, .textarea:focus, .select:focus {
   outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+  border-color: var(--a-accent);
+  box-shadow: 0 0 0 3px rgba(242, 210, 48, 0.18);
   background: rgba(0, 0, 0, 0.5);
 }
 
@@ -234,7 +234,7 @@
 }
 
 .sectionAccordion {
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(15, 18, 17, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   overflow: hidden;
@@ -248,7 +248,7 @@
 
 .sectionAccordionHeader {
   padding: 1.15rem 1.5rem;
-  background: rgba(30, 41, 59, 0.35);
+  background: rgba(30, 36, 34, 0.35);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -260,7 +260,7 @@
 }
 
 .sectionAccordionHeader:hover {
-  background: rgba(30, 41, 59, 0.6);
+  background: rgba(30, 36, 34, 0.6);
 }
 
 .sectionAccordionOpen .sectionAccordionHeader {
@@ -279,9 +279,9 @@
   font-weight: 700;
   padding: 0.2rem 0.55rem;
   border-radius: 6px;
-  background: rgba(59, 130, 246, 0.15);
-  color: #60a5fa;
-  border: 1px solid rgba(59, 130, 246, 0.25);
+  background: rgba(242, 210, 48, 0.15);
+  color: var(--a-info);
+  border: 1px solid rgba(242, 210, 48, 0.25);
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
@@ -289,13 +289,13 @@
 .sectionTitle {
   font-size: 1.05rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--a-text);
   margin: 0;
 }
 
 .sectionItemCountBadge {
   font-size: 0.75rem;
-  color: #94a3b8;
+  color: var(--a-muted);
   background: rgba(255, 255, 255, 0.06);
   padding: 0.15rem 0.5rem;
   border-radius: 9999px;
@@ -353,7 +353,7 @@
 .itemTitle {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #e2e8f0;
+  color: var(--a-text);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -361,7 +361,7 @@
 
 .itemSubtitle {
   font-size: 0.8rem;
-  color: #94a3b8;
+  color: var(--a-muted);
 }
 
 .itemCardBody {
@@ -391,9 +391,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  background: rgba(59, 130, 246, 0.2);
-  border: 1px solid rgba(59, 130, 246, 0.35);
-  color: #93c5fd;
+  background: rgba(242, 210, 48, 0.2);
+  border: 1px solid rgba(242, 210, 48, 0.35);
+  color: var(--a-info-soft);
   font-size: 0.75rem;
   font-weight: 500;
   padding: 0.2rem 0.55rem;
@@ -403,7 +403,7 @@
 .tagRemoveBtn {
   background: transparent;
   border: none;
-  color: #93c5fd;
+  color: var(--a-info-soft);
   cursor: pointer;
   padding: 0;
   display: flex;
@@ -413,13 +413,13 @@
 }
 
 .tagRemoveBtn:hover {
-  color: #ffffff;
+  color: var(--a-text);
 }
 
 .tagInput {
   background: transparent;
   border: none;
-  color: #ffffff;
+  color: var(--a-text);
   font-size: 0.85rem;
   flex: 1;
   min-width: 120px;
@@ -443,7 +443,7 @@
 .toolButton {
   background: transparent;
   border: 1px solid transparent;
-  color: #94a3b8;
+  color: var(--a-muted);
   border-radius: 5px;
   padding: 0.25rem 0.5rem;
   font-size: 0.75rem;
@@ -454,7 +454,7 @@
 
 .toolButton:hover {
   background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  color: var(--a-text);
 }
 
 .markdownPreviewArea {
@@ -462,7 +462,7 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 0 0 8px 8px;
   padding: 0.85rem;
-  color: #cbd5e1;
+  color: var(--a-text-2);
   font-size: 0.85rem;
   line-height: 1.6;
   min-height: 100px;
@@ -495,26 +495,27 @@
 }
 
 .btnPrimary {
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-  color: #ffffff;
+  background: var(--a-accent-strong);
+  color: var(--a-on-accent);
   border-color: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 4px 12px rgba(242, 210, 48, 0.25);
 }
 
 .btnPrimary:hover {
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  background: var(--a-accent);
   transform: translateY(-1px);
+  color: var(--a-on-accent);
 }
 
 .btnSecondary {
-  background: rgba(30, 41, 59, 0.6);
-  color: #cbd5e1;
+  background: rgba(30, 36, 34, 0.6);
+  color: var(--a-text-2);
   border-color: rgba(255, 255, 255, 0.08);
 }
 
 .btnSecondary:hover {
-  background: rgba(51, 65, 85, 0.7);
-  color: #ffffff;
+  background: rgba(30, 36, 34, 0.7);
+  color: var(--a-text);
   border-color: rgba(255, 255, 255, 0.15);
 }
 
@@ -526,7 +527,7 @@
 
 .btnDanger:hover {
   background: rgba(239, 68, 68, 0.25);
-  color: #ffffff;
+  color: var(--a-text);
 }
 
 .btnIcon {
@@ -538,7 +539,7 @@
   justify-content: center;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #94a3b8;
+  color: var(--a-muted);
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -546,7 +547,7 @@
 
 .btnIcon:hover {
   background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  color: var(--a-text);
 }
 
 .btnIconDanger:hover {
@@ -569,7 +570,7 @@
 }
 
 .modalDialog {
-  background: #0d1322;
+  background: var(--a-surface);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 16px;
   max-width: 540px;
@@ -594,7 +595,7 @@
   border: none;
   cursor: pointer;
   font-size: 1.2rem;
-  color: #475569;
+  color: var(--a-faint);
   transition: color 0.15s ease;
   padding: 0.1rem;
 }
@@ -608,7 +609,7 @@
    -------------------------------------------------------------------------- */
 .avatarStudioWrapper {
   grid-column: 1 / -1;
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(15, 18, 17, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   padding: 1.25rem;
@@ -645,7 +646,7 @@
   position: absolute;
   inset: -6px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.45) 0%, rgba(139, 92, 246, 0.2) 60%, transparent 80%);
+  background: radial-gradient(circle, rgba(242, 210, 48, 0.45) 0%, rgba(242, 210, 48, 0.2) 60%, transparent 80%);
   animation: pulseHalo 4s ease-in-out infinite;
   pointer-events: none;
 }
@@ -662,7 +663,7 @@
   border-radius: 50%;
   border: 2px solid rgba(255, 255, 255, 0.2);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-  background: #1e293b;
+  background: var(--a-surface-2);
 }
 
 .avatarControls {
@@ -685,8 +686,8 @@
   gap: 0.5rem;
   padding: 0.5rem 0.875rem;
   border-radius: 8px;
-  background: #6366f1;
-  color: #ffffff;
+  background: var(--a-accent);
+  color: var(--a-on-accent);
   font-size: 0.8125rem;
   font-weight: 500;
   cursor: pointer;
@@ -695,7 +696,8 @@
 }
 
 .avatarUploadBtn:hover {
-  background: #4f46e5;
+  background: var(--a-accent-strong);
+  color: var(--a-on-accent);
 }
 
 .avatarSecondaryBtn {
@@ -706,7 +708,7 @@
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #e2e8f0;
+  color: var(--a-text);
   font-size: 0.8125rem;
   cursor: pointer;
   transition: all 0.2s;
@@ -714,7 +716,7 @@
 
 .avatarSecondaryBtn:hover {
   background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  color: var(--a-text);
 }
 
 .avatarOptionsRow {

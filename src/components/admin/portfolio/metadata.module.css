@@ -22,35 +22,35 @@
   gap: 0.15rem;
   font-size: 0.88rem;
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--a-text);
 }
 
 .labelHint {
   font-size: 0.75rem;
   font-weight: 400;
-  color: #94a3b8;
+  color: var(--a-muted);
 }
 
 .inputField {
   width: 100%;
   padding: 0.55rem 0.85rem;
-  background: #080c16;
+  background: var(--a-bg);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 7px;
-  color: #f8fafc;
+  color: var(--a-text);
   font-size: 0.88rem;
   outline: none;
   transition: all 0.15s ease;
 }
 
 .inputField:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+  border-color: var(--a-accent);
+  box-shadow: 0 0 0 2px rgba(242, 210, 48, 0.2);
 }
 
 /* Tag Manager Styles */
 .tagInputContainer {
-  background: #080c16;
+  background: var(--a-bg);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 8px;
   padding: 0.4rem 0.6rem;
@@ -61,8 +61,8 @@
 }
 
 .tagInputContainer:focus-within {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+  border-color: var(--a-accent);
+  box-shadow: 0 0 0 2px rgba(242, 210, 48, 0.2);
 }
 
 .tagPillList {
@@ -78,9 +78,9 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0.2rem 0.5rem;
-  background: rgba(56, 189, 248, 0.12);
-  color: #38bdf8;
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: rgba(52, 224, 208, 0.12);
+  color: var(--a-info);
+  border: 1px solid rgba(52, 224, 208, 0.3);
   border-radius: 5px;
   font-size: 0.8rem;
   font-weight: 500;
@@ -93,7 +93,7 @@
 .removeTagBtn {
   background: none;
   border: none;
-  color: #38bdf8;
+  color: var(--a-info);
   font-size: 1rem;
   line-height: 1;
   padding: 0 0.15rem;
@@ -112,7 +112,7 @@
   background: transparent;
   border: none;
   outline: none;
-  color: #f1f5f9;
+  color: var(--a-text);
   font-size: 0.85rem;
   padding: 0.25rem 0.4rem;
 }
@@ -127,7 +127,7 @@
 
 .suggestedLabel {
   font-size: 0.72rem;
-  color: #64748b;
+  color: var(--a-faint);
   font-weight: 500;
 }
 
@@ -140,7 +140,7 @@
 .suggestedTagBtn {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #94a3b8;
+  color: var(--a-muted);
   padding: 0.15rem 0.45rem;
   border-radius: 4px;
   font-size: 0.72rem;
@@ -149,16 +149,16 @@
 }
 
 .suggestedTagBtn:hover {
-  background: rgba(56, 189, 248, 0.1);
-  color: #38bdf8;
-  border-color: rgba(56, 189, 248, 0.3);
+  background: rgba(52, 224, 208, 0.1);
+  color: var(--a-info);
+  border-color: rgba(52, 224, 208, 0.3);
 }
 
 /* External Links Manager */
 .addLinkBtn {
-  background: rgba(59, 130, 246, 0.1);
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  color: #60a5fa;
+  background: rgba(242, 210, 48, 0.1);
+  border: 1px solid rgba(242, 210, 48, 0.3);
+  color: var(--a-info);
   padding: 0.25rem 0.65rem;
   border-radius: 5px;
   font-size: 0.78rem;
@@ -168,8 +168,8 @@
 }
 
 .addLinkBtn:hover {
-  background: rgba(59, 130, 246, 0.2);
-  color: #ffffff;
+  background: rgba(242, 210, 48, 0.2);
+  color: var(--a-text);
 }
 
 .emptyLinksBox {
@@ -178,7 +178,7 @@
   border: 1px dashed rgba(255, 255, 255, 0.1);
   border-radius: 8px;
   text-align: center;
-  color: #64748b;
+  color: var(--a-faint);
   font-size: 0.82rem;
   display: flex;
   flex-direction: column;
@@ -189,7 +189,7 @@
 .emptyAddBtn {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #cbd5e1;
+  color: var(--a-text-2);
   padding: 0.3rem 0.75rem;
   border-radius: 6px;
   font-size: 0.78rem;
@@ -199,7 +199,7 @@
 
 .emptyAddBtn:hover {
   background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  color: var(--a-text);
 }
 
 .linkRowsList {
@@ -241,7 +241,7 @@
 .testLinkBtn, .removeLinkBtn {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #94a3b8;
+  color: var(--a-muted);
   width: 30px;
   height: 30px;
   border-radius: 6px;
@@ -254,9 +254,9 @@
 }
 
 .testLinkBtn:hover {
-  background: rgba(56, 189, 248, 0.15);
-  color: #38bdf8;
-  border-color: rgba(56, 189, 248, 0.3);
+  background: rgba(52, 224, 208, 0.15);
+  color: var(--a-info);
+  border-color: rgba(52, 224, 208, 0.3);
 }
 
 .removeLinkBtn:hover {
@@ -269,7 +269,7 @@
 .changeProjectBtn {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #cbd5e1;
+  color: var(--a-text-2);
   padding: 0.2rem 0.55rem;
   border-radius: 5px;
   font-size: 0.75rem;
@@ -277,8 +277,8 @@
 }
 
 .linkedProjectCard {
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, rgba(13, 19, 34, 0.6) 100%);
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  background: linear-gradient(135deg, rgba(52, 224, 208, 0.08) 0%, rgba(15, 18, 17, 0.6) 100%);
+  border: 1px solid rgba(52, 224, 208, 0.25);
   border-radius: 8px;
   padding: 0.85rem 1rem;
   display: flex;
@@ -296,7 +296,7 @@
   width: 32px;
   height: 32px;
   border-radius: 7px;
-  background: rgba(56, 189, 248, 0.15);
+  background: rgba(52, 224, 208, 0.15);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -310,7 +310,7 @@
 .projectName {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--a-text);
   margin: 0 0 0.2rem;
 }
 
@@ -323,24 +323,24 @@
 
 .datasetTag {
   background: rgba(255, 255, 255, 0.08);
-  color: #94a3b8;
+  color: var(--a-muted);
   padding: 0.1rem 0.4rem;
   border-radius: 4px;
 }
 
 .periodText {
-  color: #64748b;
+  color: var(--a-faint);
 }
 
 .projectWebLink {
-  color: #38bdf8;
+  color: var(--a-info);
   text-decoration: none;
   font-weight: 500;
 }
 
 .projectDescription {
   font-size: 0.82rem;
-  color: #94a3b8;
+  color: var(--a-muted);
   line-height: 1.5;
   margin: 0;
 }
@@ -376,13 +376,13 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.82rem;
-  color: #94a3b8;
+  color: var(--a-muted);
 }
 
 .linkProjectBtn {
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  color: #38bdf8;
+  background: rgba(52, 224, 208, 0.1);
+  border: 1px solid rgba(52, 224, 208, 0.3);
+  color: var(--a-info);
   padding: 0.35rem 0.75rem;
   border-radius: 6px;
   font-size: 0.78rem;
@@ -393,7 +393,7 @@
 }
 
 .linkProjectBtn:hover {
-  background: rgba(56, 189, 248, 0.2);
+  background: rgba(52, 224, 208, 0.2);
 }
 
 /* Modal styles */
@@ -410,7 +410,7 @@
 }
 
 .modalContent {
-  background: #0d1322;
+  background: var(--a-surface);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
   width: 100%;
@@ -432,20 +432,20 @@
 .modalTitle {
   font-size: 1.15rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--a-text);
   margin: 0 0 0.25rem;
 }
 
 .modalSubtitle {
   font-size: 0.8rem;
-  color: #94a3b8;
+  color: var(--a-muted);
   margin: 0;
 }
 
 .closeModalBtn {
   background: none;
   border: none;
-  color: #94a3b8;
+  color: var(--a-muted);
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
@@ -476,13 +476,13 @@
 }
 
 .projectSelectCard:hover {
-  background: rgba(56, 189, 248, 0.08);
-  border-color: rgba(56, 189, 248, 0.3);
+  background: rgba(52, 224, 208, 0.08);
+  border-color: rgba(52, 224, 208, 0.3);
 }
 
 .projectSelected {
-  background: rgba(56, 189, 248, 0.12);
-  border-color: #38bdf8;
+  background: rgba(52, 224, 208, 0.12);
+  border-color: var(--a-info);
 }
 
 .projectSelectHeader {
@@ -493,8 +493,8 @@
 
 .selectedPill {
   font-size: 0.7rem;
-  background: #38bdf8;
-  color: #070a12;
+  background: var(--a-info);
+  color: var(--a-bg);
   padding: 0.15rem 0.45rem;
   border-radius: 9999px;
   font-weight: 700;
@@ -502,7 +502,7 @@
 
 .projectDescriptionModal {
   font-size: 0.8rem;
-  color: #94a3b8;
+  color: var(--a-muted);
   margin: 0.4rem 0 0;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -520,7 +520,7 @@
 .cancelBtn {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #cbd5e1;
+  color: var(--a-text-2);
   padding: 0.45rem 1rem;
   border-radius: 6px;
   font-size: 0.82rem;
@@ -539,7 +539,7 @@
 .tabPill {
   background: none;
   border: none;
-  color: #94a3b8;
+  color: var(--a-muted);
   padding: 0.2rem 0.55rem;
   border-radius: 4px;
   font-size: 0.72rem;
@@ -548,8 +548,8 @@
 }
 
 .tabPillActive {
-  background: #2563eb;
-  color: #ffffff;
+  background: var(--a-accent-strong);
+  color: var(--a-on-accent);
   font-weight: 600;
 }
 
@@ -557,7 +557,7 @@
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   overflow: hidden;
-  background: #080c16;
+  background: var(--a-bg);
 }
 
 .coverImageFrame {
@@ -584,7 +584,7 @@
 
 .coverUrlText {
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--a-faint);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -598,7 +598,7 @@
 .replaceCoverBtn {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #cbd5e1;
+  color: var(--a-text-2);
   padding: 0.25rem 0.55rem;
   border-radius: 5px;
   font-size: 0.75rem;
@@ -626,8 +626,8 @@
 }
 
 .dropzone:hover, .dropzoneActive {
-  border-color: #38bdf8;
-  background: rgba(56, 189, 248, 0.04);
+  border-color: var(--a-info);
+  background: rgba(52, 224, 208, 0.04);
 }
 
 .dropzoneUploading {
@@ -643,7 +643,7 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: rgba(56, 189, 248, 0.1);
+  background: rgba(52, 224, 208, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -652,13 +652,13 @@
 
 .dropPrimary {
   font-size: 0.85rem;
-  color: #cbd5e1;
+  color: var(--a-text-2);
   margin: 0 0 0.2rem;
 }
 
 .dropSecondary {
   font-size: 0.72rem;
-  color: #64748b;
+  color: var(--a-faint);
   margin: 0;
 }
 
@@ -668,14 +668,14 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.82rem;
-  color: #38bdf8;
+  color: var(--a-info);
 }
 
 .spinner {
   width: 24px;
   height: 24px;
-  border: 2px solid rgba(56, 189, 248, 0.2);
-  border-top-color: #38bdf8;
+  border: 2px solid rgba(52, 224, 208, 0.2);
+  border-top-color: var(--a-info);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
@@ -692,9 +692,9 @@
 }
 
 .applyUrlBtn {
-  background: #2563eb;
+  background: var(--a-accent-strong);
   border: none;
-  color: #ffffff;
+  color: var(--a-on-accent);
   padding: 0 0.85rem;
   border-radius: 7px;
   font-size: 0.82rem;

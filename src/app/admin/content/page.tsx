@@ -574,7 +574,7 @@ export default function AdminContentPage() {
 
       {/* Datasets Grid */}
       {loading ? (
-        <div style={{ padding: '3rem', textAlign: 'center', color: '#94a3b8' }}>
+        <div style={{ padding: '3rem', textAlign: 'center', color: '#9ba5a0' }}>
           <div className={dashboardStyles.loadingSpinner} style={{ margin: '0 auto 1rem' }} />
           Loading content datasets...
         </div>
@@ -652,7 +652,7 @@ export default function AdminContentPage() {
                   </div>
                   <div className={styles.statItem}>
                     <span className={styles.statLabel}>Format</span>
-                    <span className={styles.statValue} style={{ fontSize: '0.85rem', color: '#60a5fa' }}>
+                    <span className={styles.statValue} style={{ fontSize: '0.85rem', color: '#34e0d0' }}>
                       {ds.rawJson ? 'RxResume' : 'Custom'}
                     </span>
                   </div>
@@ -666,7 +666,7 @@ export default function AdminContentPage() {
                       </span>
                     ))}
                     {ds.sectionTypes.length > 5 && (
-                      <span className={styles.sectionPill} style={{ color: '#64748b' }}>
+                      <span className={styles.sectionPill} style={{ color: '#6b7570' }}>
                         +{ds.sectionTypes.length - 5} more
                       </span>
                     )}
@@ -812,7 +812,7 @@ export default function AdminContentPage() {
               <div className={styles.previewContainer}>
                 <div className={styles.previewHeader}>
                   <span className={styles.previewTitle}>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="2">
                       <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                       <polyline points="22 4 12 14.01 9 11.01" />
                     </svg>
@@ -856,7 +856,7 @@ export default function AdminContentPage() {
                 {importPreview.summarySnippet && (
                   <div className={styles.previewBox}>
                     <div className={styles.previewBoxLabel}>Summary Preview</div>
-                    <div style={{ fontSize: '0.8rem', color: '#cbd5e1', lineHeight: 1.4 }}>
+                    <div style={{ fontSize: '0.8rem', color: '#c4ccc8', lineHeight: 1.4 }}>
                       {importPreview.summarySnippet}
                     </div>
                   </div>
@@ -967,7 +967,7 @@ export default function AdminContentPage() {
             <div className={styles.modalHeader}>
               <div>
                 <h3 className={styles.modalTitle} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34e0d0" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
                   </svg>
                   Sync from RxResume Cloud API
@@ -993,7 +993,7 @@ export default function AdminContentPage() {
                 <label className={styles.inputLabel} style={{ margin: 0 }}>
                   RxResume API Key
                   {hasServerKey && (
-                    <span style={{ marginLeft: '0.5rem', color: '#34d399', fontSize: '0.75rem', fontWeight: 600 }}>
+                    <span style={{ marginLeft: '0.5rem', color: '#4ade80', fontSize: '0.75rem', fontWeight: 600 }}>
                       ✓ Server Key Active
                     </span>
                   )}
@@ -1002,7 +1002,7 @@ export default function AdminContentPage() {
                   href="https://rxresu.me/dashboard/settings/api-keys"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ fontSize: '0.75rem', color: '#38bdf8', textDecoration: 'none' }}
+                  style={{ fontSize: '0.75rem', color: '#34e0d0', textDecoration: 'none' }}
                 >
                   Get API Key ↗
                 </a>
@@ -1036,17 +1036,17 @@ export default function AdminContentPage() {
                   Account Resumes {rxResumes.length > 0 && `(${rxResumes.length})`}
                 </span>
                 {isLoadingRxResumes && (
-                  <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Loading from RxResume...</span>
+                  <span style={{ fontSize: '0.8rem', color: '#9ba5a0' }}>Loading from RxResume...</span>
                 )}
               </div>
 
               {isLoadingRxResumes ? (
-                <div style={{ textAlign: 'center', padding: '2.5rem', color: '#94a3b8' }}>
+                <div style={{ textAlign: 'center', padding: '2.5rem', color: '#9ba5a0' }}>
                   <div className={dashboardStyles.loadingSpinner} style={{ margin: '0 auto 0.75rem' }} />
                   Connecting to RxResume OpenAPI...
                 </div>
               ) : rxResumes.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '2.5rem 1rem', background: 'rgba(0,0,0,0.2)', borderRadius: '8px', color: '#94a3b8' }}>
+                <div style={{ textAlign: 'center', padding: '2.5rem 1rem', background: 'rgba(0,0,0,0.2)', borderRadius: '8px', color: '#9ba5a0' }}>
                   <p style={{ margin: 0, fontSize: '0.9rem' }}>
                     {hasServerKey || rxApiKey ? 'No resumes found in this RxResume account.' : 'Enter your RxResume API Key above and click "Fetch Resumes".'}
                   </p>

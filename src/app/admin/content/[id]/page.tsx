@@ -450,7 +450,7 @@ export default function DatasetEditorPage({ params }: { params: Promise<{ id: st
 
   if (loading) {
     return (
-      <div style={{ padding: '4rem', textAlign: 'center', color: '#94a3b8' }}>
+      <div style={{ padding: '4rem', textAlign: 'center', color: '#9ba5a0' }}>
         <div className={dashboardStyles.loadingSpinner} style={{ margin: '0 auto 1rem' }} />
         Loading dataset editor...
       </div>
@@ -611,7 +611,7 @@ export default function DatasetEditorPage({ params }: { params: Promise<{ id: st
 
             {/* Avatar & Framing Studio */}
             <div className={styles.avatarStudioWrapper}>
-              <label className={styles.label} style={{ fontSize: '0.95rem', fontWeight: 600, color: '#f8fafc', marginBottom: '0.25rem' }}>
+              <label className={styles.label} style={{ fontSize: '0.95rem', fontWeight: 600, color: '#e6ebe8', marginBottom: '0.25rem' }}>
                 Profile Picture &amp; Framing Studio
               </label>
 
@@ -714,7 +714,7 @@ export default function DatasetEditorPage({ params }: { params: Promise<{ id: st
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'flex-end', paddingBottom: '0.375rem' }}>
-                      <label style={{ fontSize: '0.75rem', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '0.375rem', cursor: 'pointer' }}>
+                      <label style={{ fontSize: '0.75rem', color: '#9ba5a0', display: 'flex', alignItems: 'center', gap: '0.375rem', cursor: 'pointer' }}>
                         <input
                           type="checkbox"
                           checked={Boolean((picture.effects as any)?.grayscale)}
@@ -768,8 +768,8 @@ export default function DatasetEditorPage({ params }: { params: Promise<{ id: st
           <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.08)', paddingTop: '1.25rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
               <div>
-                <h4 style={{ fontSize: '0.95rem', fontWeight: 600, color: '#f1f5f9' }}>Custom Metadata Fields</h4>
-                <p style={{ fontSize: '0.8rem', color: '#94a3b8' }}>E.g. Citizenship, Date of Birth, Passport, etc.</p>
+                <h4 style={{ fontSize: '0.95rem', fontWeight: 600, color: '#e6ebe8' }}>Custom Metadata Fields</h4>
+                <p style={{ fontSize: '0.8rem', color: '#9ba5a0' }}>E.g. Citizenship, Date of Birth, Passport, etc.</p>
               </div>
               <button type="button" className={`${styles.btn} ${styles.btnSecondary}`} onClick={addCustomField}>
                 + Add Custom Field
@@ -885,7 +885,7 @@ export default function DatasetEditorPage({ params }: { params: Promise<{ id: st
         <div className={styles.sectionsList}>
           {/* Top Bar for Sections */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.9rem', color: '#94a3b8' }}>
+            <span style={{ fontSize: '0.9rem', color: '#9ba5a0' }}>
               Showing {sections.length} polymorphic section{sections.length === 1 ? '' : 's'}
             </span>
             <button
@@ -1001,7 +1001,7 @@ export default function DatasetEditorPage({ params }: { params: Promise<{ id: st
                     {/* Section Items List */}
                     <div className={styles.itemsContainer}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1' }}>
+                        <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#c4ccc8' }}>
                           Items ({section.items?.length || 0})
                         </span>
                         <button
@@ -1015,7 +1015,7 @@ export default function DatasetEditorPage({ params }: { params: Promise<{ id: st
                       </div>
 
                       {section.items?.length === 0 ? (
-                        <div style={{ padding: '1.5rem', textAlign: 'center', background: 'rgba(0, 0, 0, 0.2)', borderRadius: '8px', color: '#64748b' }}>
+                        <div style={{ padding: '1.5rem', textAlign: 'center', background: 'rgba(0, 0, 0, 0.2)', borderRadius: '8px', color: '#6b7570' }}>
                           No items in this section yet. Click &quot;+ Add Item&quot; above to create one.
                         </div>
                       ) : (
@@ -1290,7 +1290,7 @@ export default function DatasetEditorPage({ params }: { params: Promise<{ id: st
                                       <div className={styles.fieldFull}>
                                         <label className={styles.label}>
                                           <span>Keywords & Tech Stack (Tag Chips)</span>
-                                          <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+                                          <span style={{ fontSize: '0.75rem', color: '#9ba5a0' }}>
                                             Type keyword and press Enter or comma
                                           </span>
                                         </label>

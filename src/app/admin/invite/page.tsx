@@ -227,7 +227,7 @@ function InviteAcceptForm() {
         {/* Invited Account Details */}
         <div className={styles.inviteInfoBanner}>
           <div>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Invited Account</div>
+            <div style={{ fontSize: '0.75rem', color: '#9ba5a0' }}>Invited Account</div>
             <div className={styles.inviteEmailText}>{inviteData.email}</div>
           </div>
           {inviteData.role && (
