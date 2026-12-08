@@ -49,7 +49,7 @@
   color: #111;
 }
 
-.root a {
+.root a:not(.btn) {
   color: inherit;
 }
 
@@ -505,47 +505,122 @@ a.heroMetaItem:hover {
 
 .scopeScreen {
   position: relative;
-  aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: 4px;
   border: 1px solid var(--line);
-  background: #070908;
 }
 
-.scopePhoto {
+.scopeScreen {
+  aspect-ratio: 16 / 10;
+  background-color: #070908;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 10% 12.5%;
+  background-position: -1px -1px;
+}
+
+/* centre crosshair, like a real graticule */
+.scopeScreen::before,
+.scopeScreen::after {
+  content: '';
   position: absolute;
-  inset: 0;
+  background: rgba(255, 255, 255, 0.09);
+  pointer-events: none;
+}
+
+.scopeScreen::before {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+}
+
+.scopeScreen::after {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+}
+
+.scopeWave {
+  position: absolute;
+  inset: 6% 0;
+  width: 100%;
+  height: 88%;
+  overflow: visible;
+}
+
+.scopeCh1,
+.scopeCh2 {
+  position: absolute;
+  left: 8px;
+  z-index: 1;
+}
+
+.scopeCh1 {
+  top: 8px;
+}
+
+.scopeCh2 {
+  bottom: 8px;
+}
+
+/* ---------- Portrait beside the name ----------------------------------- */
+
+.heroIdentity {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2vw, 1.4rem);
+}
+
+.avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: clamp(84px, 10vw, 124px);
+  aspect-ratio: 1;
+  padding: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.9);
+}
+
+/* yellow corner ticks, echoing the scope bezel */
+.avatar::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 10px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--ch1), var(--ch1)) top left / 14px 2px,
+    linear-gradient(var(--ch1), var(--ch1)) top left / 2px 14px,
+    linear-gradient(var(--ch1), var(--ch1)) bottom right / 14px 2px,
+    linear-gradient(var(--ch1), var(--ch1)) bottom right / 2px 14px;
+  background-repeat: no-repeat;
+}
+
+.avatar img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 22%;
-  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  border-radius: 6px;
 }
 
-.scope:hover .scopePhoto {
-  transform: scale(1.03);
-}
-
-.scopeInitials {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.avatarInitials {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  background: #070908;
   font-family: var(--mono);
-  font-size: 5rem;
+  font-size: 1.8rem;
   font-weight: 700;
-  color: rgba(52, 224, 208, 0.25);
-}
-
-/* ---------- Signal strip under the hero -------------------------------- */
-
-.signalStrip {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  margin-top: 2rem;
-  height: 64px;
+  color: var(--ch2);
 }
 
 .signalLabel {
@@ -562,13 +637,6 @@ a.heroMetaItem:hover {
 
 .signalLabel:last-child {
   background: var(--ch2);
-}
-
-.signalWave {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  overflow: visible;
 }
 
 .scopeReadouts {
@@ -1934,11 +2002,6 @@ a.traceOrg:hover {
     left: calc(1.1rem + var(--rail-x));
   }
 
-  .signalStrip {
-    height: 48px;
-    margin-top: 1.5rem;
-  }
-
   .focusList li {
     font-size: 0.72rem;
     padding: 0.32rem 0.6rem 0.32rem 1.4rem;
@@ -2002,5 +2065,294 @@ a.traceOrg:hover {
   .heroCtas .btn {
     flex: 1 1 auto;
     justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Back to top
+   ========================================================================== */
+
+.toTop {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 55;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ch1);
+  border-radius: 6px;
+  background: rgba(10, 12, 11, 0.85);
+  backdrop-filter: blur(8px);
+  color: var(--ch1);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease, color 0.2s ease;
+  box-shadow: 0 0 0 0 rgba(242, 210, 48, 0);
+}
+
+.toTop svg {
+  width: 18px;
+  height: 18px;
+}
+
+.toTopShow {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.toTop:hover {
+  background: var(--ch1);
+  color: #14130a;
+  box-shadow: 0 0 18px rgba(242, 210, 48, 0.35);
+}
+
+@media (max-width: 640px) {
+  .toTop {
+    right: 0.9rem;
+    bottom: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toTop {
+    transition: none;
+  }
+}
+
+
+/* ==========================================================================
+   CONTACT  (closing CTA card + vCard QR)
+   ========================================================================== */
+
+.contactCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(1.4rem, 4vw, 3rem);
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(242, 210, 48, 0.07), transparent 55%),
+    var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+}
+
+.contactTitle {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(1.9rem, 4.6vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--text);
+}
+
+.contactTitle span {
+  color: var(--ch1);
+}
+
+.contactSub {
+  margin: 1rem 0 0;
+  color: var(--dim);
+  font-size: 1.02rem;
+}
+
+.contactCtas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+}
+
+.contactCtas .btn {
+  height: 44px;
+  padding: 0 1.15rem;
+}
+
+.contactRows {
+  margin: 2rem 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.contactRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.contactRow dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+}
+
+.contactRow dt svg {
+  width: 16px;
+  height: 16px;
+  color: var(--ch1);
+}
+
+.contactRow dd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  margin: 0;
+  text-align: right;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.contactRow dd a:hover {
+  color: var(--ch1);
+}
+
+.copyBtn {
+  flex-shrink: 0;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.copyBtn:hover {
+  color: var(--ch1);
+  border-color: var(--ch1);
+}
+
+.contactSocials {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.contactSocial {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  color: var(--dim);
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.contactSocial span {
+  flex: 1;
+}
+
+.contactSocial svg {
+  width: 16px;
+  height: 16px;
+}
+
+.contactSocial:hover {
+  border-color: var(--ch1);
+  color: var(--text);
+  background: rgba(242, 210, 48, 0.04);
+}
+
+.contactQr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  align-self: start;
+  padding: 1.1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  background: rgba(7, 9, 8, 0.6);
+}
+
+.qrFrame {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 8px;
+  border-radius: 8px;
+  background: #f4f5f1;
+  box-shadow: 0 0 36px -10px rgba(242, 210, 48, 0.4);
+}
+
+.qrFrame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.qrHint {
+  margin: 0;
+  text-align: center;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--faint);
+}
+
+.qrActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.qrActions .btn {
+  justify-content: center;
+  padding: 0 0.5rem;
+}
+
+@media (max-width: 860px) {
+  .contactCard {
+    grid-template-columns: 1fr;
+  }
+
+  .contactQr {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-self: stretch;
+    justify-content: center;
+    text-align: left;
+  }
+
+  .contactQr .qrFrame {
+    width: 140px;
+  }
+
+  .contactQr .label {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .contactRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .contactRow dd {
+    text-align: left;
   }
 }

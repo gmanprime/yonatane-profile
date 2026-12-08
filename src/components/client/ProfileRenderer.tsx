@@ -23,6 +23,7 @@ import {
 } from './osc/Sections';
 import { earliestYear, pad2, str } from './osc/helpers';
 import { OSC_THEME } from './osc/OscShell';
+import { ContactCard } from './osc/Contact';
 import s from './osc.module.css';
 
 interface ProfileRendererProps {
@@ -160,6 +161,15 @@ export const ProfileRenderer: React.FC<ProfileRendererProps> = ({ profile, portf
                 </Section>
               );
             })}
+
+            <Section id="contact" index={++index} title="Contact">
+              <ContactCard
+                name={name}
+                basics={profile.basics}
+                socials={socials}
+                onOpenShare={() => setShowQR(true)}
+              />
+            </Section>
           </div>
         </main>
 

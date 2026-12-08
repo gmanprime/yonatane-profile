@@ -66,6 +66,7 @@ export function buildSiteNav(
     ? [
         ...(profile.summary ? [{ id: 'about', label: 'About' }] : []),
         ...orderedSections(profile.sections).map((sec) => ({ id: sec.id, label: navLabel(sec.title) })),
+        { id: 'contact', label: 'Contact' },
       ]
     : [];
 

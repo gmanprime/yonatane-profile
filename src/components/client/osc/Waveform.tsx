@@ -3,63 +3,110 @@
 import React, { useEffect, useRef } from 'react';
 
 /**
- * Two-channel animated oscilloscope trace.
- * CH1 (yellow): a noisy signal resolving into a clean sine (data → model).
- * CH2 (cyan):  a PWM-ish square wave (power electronics).
- * Renders a static frame when the user prefers reduced motion.
+ * Two-channel "live capture" trace that streams right to left.
+ * CH1 (yellow): random analog signal: a mean-reverting random walk with
+ *               jitter and the occasional transient spike, like a live sensor feed.
+ * CH2 (cyan):   random serial bitstream: irregular high/low bits with finite rise time.
+ * Nothing is periodic, so the trace never repeats.
+ * Renders a static capture when the user prefers reduced motion.
  */
+const W = 400;
+const H = 160;
+const N = 120; // samples on screen
+const SAMPLES_PER_SEC = 24;
+
+function makeAnalog() {
+  let v = 0;
+  let drift = 0;
+  return () => {
+    // slow wandering drift + mean reversion + fast jitter
+    drift += (Math.random() - 0.5) * 0.14;
+    drift *= 0.96;
+    v += drift + (Math.random() - 0.5) * 0.3 - v * 0.05;
+    let out = v;
+    if (Math.random() < 0.025) out += (Math.random() < 0.5 ? -1 : 1) * (0.6 + Math.random() * 0.5);
+    return Math.max(-1.2, Math.min(1.2, out));
+  };
+}
+
+function makeDigital() {
+  let level = Math.random() < 0.5 ? 1 : -1;
+  let hold = 0;
+  return () => {
+    if (hold <= 0) {
+      level = Math.random() < 0.55 ? -level : level;
+      hold = 2 + Math.floor(Math.random() * 7); // irregular bit widths
+    }
+    hold--;
+    return level;
+  };
+}
+
 export function Waveform({ className }: { className?: string }) {
   const ch1 = useRef<SVGPathElement>(null);
   const ch2 = useRef<SVGPathElement>(null);
 
   useEffect(() => {
-    const W = 400;
-    const H = 160;
-    const N = 160;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // Deterministic pseudo-noise so frames don't jitter wildly
-    const noise = (x: number) => {
-      const s = Math.sin(x * 12.9898) * 43758.5453;
-      return s - Math.floor(s) - 0.5;
-    };
-
-    const draw = (t: number) => {
-      let d1 = '';
-      let d2 = '';
-      for (let i = 0; i <= N; i++) {
-        const x = (i / N) * W;
-        const u = i / N;
-        // CH1: sine + harmonics, noise fades out left→right (denoising)
-        const phase = u * Math.PI * 6 - t * 1.6;
-        const clean = Math.sin(phase) * 0.8 + Math.sin(phase * 3) * 0.12;
-        const n = noise(i + Math.floor(t * 12)) * (1 - u) * 0.9;
-        const y1 = H * 0.36 - (clean + n) * (H * 0.26);
-        d1 += `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y1.toFixed(1)}`;
-
-        // CH2: square wave with slight rise time
-        const sq = Math.tanh(Math.sin(u * Math.PI * 8 - t * 2.2) * 6);
-        const y2 = H * 0.8 - sq * (H * 0.1);
-        d2 += `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y2.toFixed(1)}`;
+    const nextA = makeAnalog();
+    const nextD = makeDigital();
+    const a: number[] = Array.from({ length: N + 2 }, nextA);
+    const d: number[] = Array.from({ length: N + 2 }, nextD);
+    // smoothed digital level gives the bitstream a visible rise time
+    const dSmooth: number[] = [];
+    const rebuildDigital = () => {
+      let cur = d[0];
+      for (let i = 0; i < d.length; i++) {
+        cur += (d[i] - cur) * 0.55;
+        dSmooth[i] = cur;
       }
-      ch1.current?.setAttribute('d', d1);
-      ch2.current?.setAttribute('d', d2);
+    };
+    rebuildDigital();
+
+    const draw = (frac: number) => {
+      let p1 = '';
+      let p2 = '';
+      const step = W / N;
+      for (let i = 0; i <= N; i++) {
+        const x = (i - frac) * step;
+        const y1 = H * 0.38 - a[i] * (H * 0.28);
+        const y2 = H * 0.8 - dSmooth[i] * (H * 0.09);
+        p1 += `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y1.toFixed(1)}`;
+        p2 += `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y2.toFixed(1)}`;
+      }
+      ch1.current?.setAttribute('d', p1);
+      ch2.current?.setAttribute('d', p2);
     };
 
     if (reduce) {
-      draw(0.6);
+      draw(0);
       return;
     }
 
     let raf = 0;
-    let visible = true;
-    const start = performance.now();
+    let visible = document.visibilityState === 'visible';
+    let acc = 0;
+    let last = performance.now();
     const loop = (now: number) => {
-      if (visible) draw((now - start) / 1000);
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      if (visible) {
+        acc += dt * SAMPLES_PER_SEC;
+        while (acc >= 1) {
+          a.shift();
+          a.push(nextA());
+          d.shift();
+          d.push(nextD());
+          acc -= 1;
+        }
+        rebuildDigital();
+        draw(acc);
+      }
       raf = requestAnimationFrame(loop);
     };
     const onVis = () => {
       visible = document.visibilityState === 'visible';
+      last = performance.now();
     };
     document.addEventListener('visibilitychange', onVis);
     raf = requestAnimationFrame(loop);

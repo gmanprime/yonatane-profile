@@ -4,6 +4,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Icon } from './helpers';
 import type { SiteNavData } from './nav';
+import { SmoothScroll } from './SmoothScroll';
+import { BackToTop } from './BackToTop';
 import s from '../osc.module.css';
 
 export type { NavEntry } from './nav';
@@ -115,6 +117,9 @@ export function TopBar({
 
   return (
     <>
+      {/* Page-level scroll chrome lives here because every public page renders TopBar. */}
+      <SmoothScroll />
+      <BackToTop />
       <div className={s.progress} ref={progressRef} aria-hidden="true" />
       <div className={`${s.topBar} ${hidden ? s.topBarHidden : ''}`}>
         <div className={`${s.container} ${s.topBarInner}`}>

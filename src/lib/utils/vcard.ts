@@ -117,3 +117,51 @@ export function downloadVCardFile(vcardText: string, filename = 'contact.vcf') {
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
+
+/**
+ * Contact fields for the vCard, pulled from profile basics and customFields.
+ * Shared by the QR share modal and the Contact section.
+ */
+export function buildContactDetails(
+  name: string,
+  basics: Record<string, unknown> = {},
+  summary: string | null = '',
+  url = ''
+): VCardOptions {
+  const headline = (basics.headline as string) || '';
+  const email = (basics.email as string) || '';
+  const phone = (basics.phone as string) || '';
+  const location = (basics.location as string) || '';
+  const websiteObj = basics.website as { url?: string; label?: string } | string | undefined;
+  const websiteUrl = typeof websiteObj === 'object' ? websiteObj?.url : websiteObj;
+
+  const customFields = (basics.customFields as Array<Record<string, unknown>>) || [];
+  let birthday = '';
+  let addressState = location;
+
+  for (const cf of customFields) {
+    const text = (cf.text as string) || '';
+    const icon = (cf.icon as string) || '';
+    if (icon.includes('calendar') || text.toLowerCase().includes('may') || text.toLowerCase().includes('born')) {
+      birthday = text;
+    }
+    if (icon.includes('compass') || icon.includes('map') || text.toLowerCase().includes('maryland') || text.toLowerCase().includes('silver spring')) {
+      addressState = text;
+    }
+  }
+
+  return {
+    name: name || 'Yonatan Elias',
+    headline,
+    email,
+    phone,
+    location,
+    addressState,
+    websiteUrl: url || websiteUrl,
+    githubUrl: typeof websiteUrl === 'string' && websiteUrl.includes('github') ? websiteUrl : undefined,
+    birthday,
+    company: 'Independent / Open to Opportunities',
+    title: headline || 'Computational Data Scientist & Systems Engineer',
+    note: summary ? summary.slice(0, 300) : 'Computational Data Scientist & Systems Engineer',
+  };
+}

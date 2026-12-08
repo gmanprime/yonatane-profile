@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import QRCode from 'qrcode';
-import { generateVCard, downloadVCardFile } from '@/lib/utils/vcard';
+import { generateVCard, downloadVCardFile, buildContactDetails } from '@/lib/utils/vcard';
 import styles from './qr.module.css';
 
 interface QRShareModalProps {
@@ -26,45 +26,10 @@ export const QRShareModal: React.FC<QRShareModalProps> = ({
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [copied, setCopied] = useState(false);
 
-  // Extract contact fields from basics & customFields
-  const contactDetails = useMemo(() => {
-    const headline = (basics.headline as string) || '';
-    const email = (basics.email as string) || '';
-    const phone = (basics.phone as string) || '';
-    const location = (basics.location as string) || '';
-    const websiteObj = basics.website as { url?: string; label?: string } | string | undefined;
-    const websiteUrl = typeof websiteObj === 'object' ? websiteObj?.url : websiteObj;
-
-    const customFields = (basics.customFields as Array<Record<string, unknown>>) || [];
-    let birthday = '';
-    let addressState = location;
-
-    for (const cf of customFields) {
-      const text = (cf.text as string) || '';
-      const icon = (cf.icon as string) || '';
-      if (icon.includes('calendar') || text.toLowerCase().includes('may') || text.toLowerCase().includes('born')) {
-        birthday = text;
-      }
-      if (icon.includes('compass') || icon.includes('map') || text.toLowerCase().includes('maryland') || text.toLowerCase().includes('silver spring')) {
-        addressState = text;
-      }
-    }
-
-    return {
-      name: name || 'Yonatan Elias',
-      headline,
-      email,
-      phone,
-      location,
-      addressState,
-      websiteUrl: url || websiteUrl,
-      githubUrl: typeof websiteUrl === 'string' && websiteUrl.includes('github') ? websiteUrl : undefined,
-      birthday,
-      company: 'Independent / Open to Opportunities',
-      title: headline || 'Computational Data Scientist & Systems Engineer',
-      note: summary ? summary.slice(0, 300) : 'Computational Data Scientist & Systems Engineer',
-    };
-  }, [name, basics, summary, url]);
+  const contactDetails = useMemo(
+    () => buildContactDetails(name, basics, summary, url),
+    [name, basics, summary, url]
+  );
 
   // Generate standard vCard 3.0 text
   const vcardText = useMemo(() => {
