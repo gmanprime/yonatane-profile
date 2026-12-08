@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import QRCode from 'qrcode';
 import { generateVCard, downloadVCardFile } from '@/lib/utils/vcard';
-import styles from './client.module.css';
+import styles from './qr.module.css';
 
 interface QRShareModalProps {
   url: string;
@@ -90,6 +90,15 @@ export const QRShareModal: React.FC<QRShareModalProps> = ({
       .catch((err) => console.error('Failed to generate QR code:', err));
   }, [isOpen, qrMode, vcardText, url]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const handleCopy = () => {
@@ -132,7 +141,13 @@ export const QRShareModal: React.FC<QRShareModalProps> = ({
 
   return (
     <div className={styles.modalBackdrop} onClick={onClose}>
-      <div className={styles.modalCard} onClick={(e) => e.stopPropagation()} style={{ maxWidth: '440px' }}>
+      <div
+        className={styles.modalCard}
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="qr-modal-title"
+      >
         <button
           type="button"
           onClick={onClose}
@@ -145,12 +160,12 @@ export const QRShareModal: React.FC<QRShareModalProps> = ({
           </svg>
         </button>
 
-        <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.25rem' }}>
+        <h3 id="qr-modal-title" className={styles.modalTitle}>
           {qrMode === 'vcard' ? 'Add Contact to Phone' : 'Share Profile Link'}
         </h3>
 
         {/* QR Mode Switcher: vCard vs Web URL */}
-        <div style={{ display: 'flex', justifyContent: 'center', marginTop: '0.5rem', marginBottom: '0.75rem' }}>
+        <div>
           <div className={styles.vcardTypeSwitcher} role="group" aria-label="QR Code Mode">
             <button
               type="button"
@@ -182,7 +197,7 @@ export const QRShareModal: React.FC<QRShareModalProps> = ({
           </div>
         </div>
 
-        <p style={{ fontSize: '0.8rem', color: 'var(--theme-muted)', marginBottom: '0.75rem', lineHeight: 1.4 }}>
+        <p className={styles.modalHint}>
           {qrMode === 'vcard'
             ? 'Scan with your mobile camera to instantly add Yonatan as a contact with full details, or download the vCard (.vcf) file.'
             : 'Scan QR code or copy the link to open this profile on any device.'}
@@ -193,7 +208,6 @@ export const QRShareModal: React.FC<QRShareModalProps> = ({
           <div
             className={styles.qrContainer}
             onClick={qrMode === 'vcard' ? handleDownloadVCard : handleDownloadQR}
-            style={{ cursor: 'pointer' }}
             title={qrMode === 'vcard' ? 'Click to download .vcf contact card' : 'Click to save QR image'}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -240,13 +254,12 @@ export const QRShareModal: React.FC<QRShareModalProps> = ({
         )}
 
         {/* Modal Action Buttons */}
-        <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+        <div className={styles.actions}>
           {qrMode === 'vcard' ? (
             <button
               type="button"
               onClick={handleDownloadVCard}
               className={styles.primaryActionBtn}
-              style={{ fontSize: '0.825rem', padding: '0.55rem 1rem' }}
             >
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -260,7 +273,6 @@ export const QRShareModal: React.FC<QRShareModalProps> = ({
               type="button"
               onClick={handleCopy}
               className={styles.primaryActionBtn}
-              style={{ fontSize: '0.825rem', padding: '0.55rem 1rem' }}
             >
               {copied ? (
                 <>
@@ -285,7 +297,6 @@ export const QRShareModal: React.FC<QRShareModalProps> = ({
             type="button"
             onClick={handleDownloadQR}
             className={styles.secondaryActionBtn}
-            style={{ fontSize: '0.825rem', padding: '0.55rem 0.85rem' }}
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -300,7 +311,6 @@ export const QRShareModal: React.FC<QRShareModalProps> = ({
               type="button"
               onClick={handleNativeShare}
               className={styles.secondaryActionBtn}
-              style={{ fontSize: '0.825rem', padding: '0.55rem 0.85rem' }}
               title="Share via device menu"
             >
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

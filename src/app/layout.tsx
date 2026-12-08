@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://yonatanelias.dpdns.org';
 
 export const viewport: Viewport = {
-  themeColor: "#090a0f",
+  themeColor: "#0a0c0b",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,

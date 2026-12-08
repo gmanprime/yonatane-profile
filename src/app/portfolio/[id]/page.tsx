@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { PortfolioService } from '@/lib/services/portfolio.service';
 import { ProfileService } from '@/lib/services/profile.service';
-import { ThemeProvider } from '@/components/client/ThemeProvider';
+import { OscShell } from '@/components/client/osc/OscShell';
 import { ArticleReader } from '@/components/client/portfolio/ArticleReader';
 import { ArticleJsonLd } from '@/components/seo/JsonLd';
 import { type ExternalLinkItem } from '@/components/admin/portfolio/ExternalLinksManager';
@@ -74,11 +74,10 @@ export default async function PortfolioArticlePage({ params }: PortfolioArticleP
     avatarUrl: (profile?.picture?.url as string) || (profile?.basics?.picture as string) || null,
   };
 
-  const themeConfig = profile?.theme || null;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://yonatanelias.dpdns.org';
 
   return (
-    <ThemeProvider themeConfig={themeConfig}>
+    <OscShell>
       <ArticleJsonLd
         title={article.title}
         description={article.subtitle}
@@ -100,6 +99,6 @@ export default async function PortfolioArticlePage({ params }: PortfolioArticleP
           hash={profileHash}
         />
       </div>
-    </ThemeProvider>
+    </OscShell>
   );
 }

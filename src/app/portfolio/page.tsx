@@ -2,7 +2,7 @@ import { cookies } from 'next/headers';
 import type { Metadata } from 'next';
 import { PortfolioService } from '@/lib/services/portfolio.service';
 import { ProfileService } from '@/lib/services/profile.service';
-import { ThemeProvider } from '@/components/client/ThemeProvider';
+import { OscShell } from '@/components/client/osc/OscShell';
 import { PortfolioGallery } from '@/components/client/portfolio/PortfolioGallery';
 import styles from '@/components/client/portfolio/portfolio.module.css';
 
@@ -36,10 +36,9 @@ export default async function PortfolioPage() {
   const articles = await PortfolioService.getPublicPortfolioItems({ limit: 100 });
 
   const authorName = (profile?.basics?.name as string) || profile?.profile?.name || 'Yonatan Elias';
-  const themeConfig = profile?.theme || null;
 
   return (
-    <ThemeProvider themeConfig={themeConfig}>
+    <OscShell>
       <div className={styles.portfolioPage}>
         <PortfolioGallery
           articles={articles}
@@ -47,6 +46,6 @@ export default async function PortfolioPage() {
           hash={profileHash}
         />
       </div>
-    </ThemeProvider>
+    </OscShell>
   );
 }

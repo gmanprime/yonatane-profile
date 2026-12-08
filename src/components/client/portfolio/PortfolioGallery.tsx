@@ -61,12 +61,13 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <polyline points="15 18 9 12 15 6" />
           </svg>
-          <span>Back to {authorName}&apos;s Profile</span>
+          <span>{authorName}</span>
         </Link>
 
-        <h1 className={styles.galleryTitle}>Engineering Case Studies & Portfolio</h1>
+        <span className={styles.galleryEyebrow}>{`// Lab notebook · ${articles.length} entries`}</span>
+        <h1 className={styles.galleryTitle}>Case studies</h1>
         <p className={styles.gallerySubtitle}>
-          Deep-dives into distributed system architectures, open-source projects, performance benchmarks, and real-world engineering solutions.
+          Write-ups on the models, pipelines and hardware behind the projects: what was built, how it works, and what was measured.
         </p>
 
         {/* Search & Tag Filter Bar */}
@@ -78,7 +79,8 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
             </svg>
             <input
               type="text"
-              placeholder="Search case studies, topics, tech..."
+              placeholder="grep case studies…"
+              aria-label="Search case studies"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className={styles.searchInput}
@@ -92,7 +94,7 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
                 onClick={() => setSelectedTag(null)}
                 className={`${styles.tagFilterBtn} ${selectedTag === null ? styles.tagFilterBtnActive : ''}`}
               >
-                All ({articles.length})
+                all [{articles.length}]
               </button>
               {allTags.slice(0, 8).map(([tag, count]) => (
                 <button
@@ -101,7 +103,7 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
                   onClick={() => setSelectedTag(selectedTag === tag ? null : tag)}
                   className={`${styles.tagFilterBtn} ${selectedTag === tag ? styles.tagFilterBtnActive : ''}`}
                 >
-                  #{tag} ({count})
+                  {tag} [{count}]
                 </button>
               ))}
             </div>
@@ -118,11 +120,7 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
         </div>
       ) : (
         <div className={styles.emptyState}>
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ margin: '0 auto 1rem', color: 'var(--theme-muted)' }}>
-            <circle cx="11" cy="11" r="8" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-          </svg>
-          <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '0.5rem', color: 'var(--theme-text)' }}>
+          <h3 style={{ fontSize: '1.1rem', fontWeight: 650, marginBottom: '0.5rem', color: 'var(--text)' }}>
             No case studies found
           </h3>
           <p style={{ fontSize: '0.9rem' }}>
@@ -137,16 +135,8 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
                 setSearchTerm('');
                 setSelectedTag(null);
               }}
-              style={{
-                marginTop: '1rem',
-                padding: '0.5rem 1rem',
-                borderRadius: '9999px',
-                background: 'var(--theme-surface)',
-                border: '1px solid var(--theme-border)',
-                color: 'var(--theme-accent)',
-                fontSize: '0.85rem',
-                cursor: 'pointer',
-              }}
+              className={styles.tagFilterBtn}
+              style={{ marginTop: '1rem' }}
             >
               Reset Filters
             </button>

@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { PortfolioService } from '@/lib/services/portfolio.service';
 import { ProfileService } from '@/lib/services/profile.service';
-import { ThemeProvider } from '@/components/client/ThemeProvider';
+import { OscShell } from '@/components/client/osc/OscShell';
 import { PortfolioGallery } from '@/components/client/portfolio/PortfolioGallery';
 import styles from '@/components/client/portfolio/portfolio.module.css';
 
@@ -50,7 +50,7 @@ export default async function StealthPortfolioPage({ params }: StealthPortfolioP
   const authorName = (profile.basics.name as string) || profile.profile.name || 'Yonatan Elias';
 
   return (
-    <ThemeProvider themeConfig={profile.theme}>
+    <OscShell>
       <div className={styles.portfolioPage}>
         <PortfolioGallery
           articles={articles}
@@ -58,6 +58,6 @@ export default async function StealthPortfolioPage({ params }: StealthPortfolioP
           hash={hash}
         />
       </div>
-    </ThemeProvider>
+    </OscShell>
   );
 }
