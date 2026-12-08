@@ -415,3 +415,49 @@
 .backLink:hover {
   color: var(--a-info);
 }
+
+.alertInfo {
+  background: rgba(242, 210, 48, 0.08);
+  border: 1px solid rgba(242, 210, 48, 0.3);
+  color: var(--a-text);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.alertInfo svg {
+  flex-shrink: 0;
+  color: var(--a-accent);
+}
+
+/* Remember me (left) + forgot password (right) */
+.optionsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 0.6rem;
+}
+
+.rememberLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--a-text-2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.rememberCheckbox {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--a-accent);
+  cursor: pointer;
+}

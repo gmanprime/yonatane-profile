@@ -82,9 +82,7 @@ export const metadata: Metadata = {
     },
   },
   manifest: "/manifest.webmanifest",
-  icons: {
-    icon: "/favicon.ico",
-  },
+  // Tab icons come from the file conventions in src/app: favicon.ico, icon.svg, apple-icon.png
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

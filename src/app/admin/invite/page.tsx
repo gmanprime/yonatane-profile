@@ -3,6 +3,7 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { startAdminSession } from '@/lib/auth/session-policy';
 import styles from './invite.module.css';
 
 interface InviteValidationData {
@@ -141,6 +142,7 @@ function InviteAcceptForm() {
         throw new Error(data.error || 'Failed to complete registration');
       }
 
+      startAdminSession(false);
       setSuccessMsg('Account registered successfully! Redirecting to admin portal...');
       setTimeout(() => {
         router.push('/admin');

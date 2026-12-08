@@ -15,7 +15,7 @@ export async function updateSession(request: NextRequest) {
     process.env.SUPABASE_ANON_KEY;
 
   if (!supabaseUrl || !supabaseKey || supabaseUrl.includes('placeholder.supabase.co')) {
-    return { supabaseResponse, user: null };
+    return { supabaseResponse, user: null, supabase: null };
   }
 
   try {
@@ -44,17 +44,14 @@ export async function updateSession(request: NextRequest) {
       }
     );
 
-    const incomingCookies = request.cookies.getAll();
-    const authCookie = incomingCookies.find(c => c.name.includes('-auth-token'));
-    
     // Refresh auth token if expired
     const {
       data: { user },
     } = await supabase.auth.getUser();
 
-    return { supabaseResponse, user };
+    return { supabaseResponse, user, supabase };
   } catch (err) {
     console.warn('[PROXY_AUTH_EXCEPTION]', err);
-    return { supabaseResponse, user: null };
+    return { supabaseResponse, user: null, supabase: null };
   }
 }

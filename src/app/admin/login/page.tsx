@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { startAdminSession } from '@/lib/auth/session-policy';
 import { createClient } from '@/lib/supabase/client';
 import styles from './login.module.css';
 
@@ -56,6 +57,9 @@ function LoginForm() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
+  // Unticked: signed out after 30 min idle. Ticked: stays signed in until Logout.
+  const [rememberMe, setRememberMe] = useState(false);
+  const idleSignedOut = searchParams.get('reason') === 'idle';
 
   useEffect(() => {
     setIsMounted(true);
@@ -110,6 +114,7 @@ function LoginForm() {
         throw new Error(data.error || 'Authentication failed');
       }
 
+      startAdminSession(rememberMe);
       setSuccessMsg('Authentication successful! Redirecting to admin portal...');
       setTimeout(() => {
         router.push(redirectTo);
@@ -214,6 +219,7 @@ function LoginForm() {
         console.warn('Browser session sync notice:', sessionSyncErr);
       }
 
+      startAdminSession(rememberMe);
       setSuccessMsg('Passkey verified! Redirecting to admin portal...');
       setTimeout(() => {
         window.location.href = redirectTo;
@@ -280,6 +286,7 @@ function LoginForm() {
         console.warn('Browser session sync notice:', sessionSyncErr);
       }
 
+      startAdminSession(rememberMe);
       setSuccessMsg('Emergency master key authenticated! Redirecting...');
       setTimeout(() => {
         window.location.href = redirectTo;
@@ -383,6 +390,16 @@ function LoginForm() {
           <h1 className={styles.cardTitle}>Admin Portal</h1>
           <p className={styles.cardSubtitle}>Secure administration & profile management</p>
         </div>
+
+        {idleSignedOut && !errorMsg && !successMsg && (
+          <div className={styles.alertInfo} role="status">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            <span>You were signed out after 30 minutes of inactivity.</span>
+          </div>
+        )}
 
         {errorMsg && (
           <div className={styles.alertError} role="alert">
@@ -491,7 +508,16 @@ function LoginForm() {
             {fieldErrors.password && (
               <span className={styles.errorMessage}>{fieldErrors.password}</span>
             )}
-            <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '0.4rem' }}>
+            <div className={styles.optionsRow}>
+              <label className={styles.rememberLabel}>
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className={styles.rememberCheckbox}
+                />
+                <span>Remember me</span>
+              </label>
               <button
                 type="button"
                 onClick={() => {

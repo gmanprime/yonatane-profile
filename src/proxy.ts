@@ -1,5 +1,31 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { updateSession } from '@/lib/supabase/middleware';
+import { REMEMBER_COOKIE, SEEN_COOKIE, isIdleExpired } from '@/lib/auth/session-policy';
+
+/**
+ * Ends a session that has been idle past the admin timeout: revokes the
+ * refresh token and clears the auth cookies on the outgoing response.
+ */
+async function expireIdleSession(
+  request: NextRequest,
+  supabase: Awaited<ReturnType<typeof updateSession>>['supabase'],
+  response: NextResponse
+) {
+  try {
+    await supabase?.auth.signOut({ scope: 'local' });
+  } catch {
+    // Revocation is best effort; clearing the cookies below still signs the browser out.
+  }
+  request.cookies
+    .getAll()
+    .filter((c) => c.name.startsWith('sb-'))
+    .forEach((c) => response.cookies.delete(c.name));
+  response.cookies.delete(SEEN_COOKIE);
+  return response;
+}
+
+const idleExpired = (request: NextRequest) =>
+  isIdleExpired(request.cookies.get(REMEMBER_COOKIE)?.value, request.cookies.get(SEEN_COOKIE)?.value);
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -53,7 +79,7 @@ export async function proxy(request: NextRequest) {
   }
 
   // Refresh Supabase session and get authenticated user
-  const { supabaseResponse, user } = await updateSession(request);
+  const { supabaseResponse, user, supabase } = await updateSession(request);
 
   // ============================================================
   // 2. ADMIN PORTAL ROUTE GUARDS: /admin/*
@@ -63,6 +89,14 @@ export async function proxy(request: NextRequest) {
       pathname === '/admin/login' ||
       pathname === '/admin/register' ||
       pathname === '/admin/forgot-password';
+
+    // Idle timeout: 30 min without activity signs out unless "Remember me" was ticked.
+    if (user && !isAuthPage && idleExpired(request)) {
+      const loginUrl = new URL('/admin/login', request.url);
+      loginUrl.searchParams.set('reason', 'idle');
+      loginUrl.searchParams.set('redirectTo', pathname);
+      return expireIdleSession(request, supabase, NextResponse.redirect(loginUrl, 302));
+    }
 
     if (!user && !isAuthPage) {
       const loginUrl = new URL('/admin/login', request.url);
@@ -100,6 +134,14 @@ export async function proxy(request: NextRequest) {
       pathname === '/api/v1/auth/invite/register' ||
       pathname === '/api/v1/auth/totp/login' ||
       pathname === '/api/v1/auth/password/recover';
+
+    if (!isPublicApi && user && pathname !== '/api/v1/auth/logout' && idleExpired(request)) {
+      return expireIdleSession(
+        request,
+        supabase,
+        NextResponse.json({ error: 'Session expired due to inactivity' }, { status: 401 })
+      );
+    }
 
     if (!isPublicApi && !user) {
       return NextResponse.json(
