@@ -19,13 +19,14 @@ function makeAnalog() {
   let v = 0;
   let drift = 0;
   return () => {
-    // slow wandering drift + mean reversion + fast jitter
-    drift += (Math.random() - 0.5) * 0.14;
-    drift *= 0.96;
-    v += drift + (Math.random() - 0.5) * 0.3 - v * 0.05;
+    // slow wandering drift + firm mean reversion + fast jitter
+    drift += (Math.random() - 0.5) * 0.1;
+    drift *= 0.9;
+    v += drift + (Math.random() - 0.5) * 0.28 - v * 0.14;
     let out = v;
-    if (Math.random() < 0.025) out += (Math.random() < 0.5 ? -1 : 1) * (0.6 + Math.random() * 0.5);
-    return Math.max(-1.2, Math.min(1.2, out));
+    if (Math.random() < 0.025) out += (Math.random() < 0.5 ? -1 : 1) * (0.5 + Math.random() * 0.4);
+    // soft clip: never pins flat against the edge
+    return Math.tanh(out);
   };
 }
 
@@ -127,8 +128,8 @@ export function Waveform({ className }: { className?: string }) {
           </feMerge>
         </filter>
       </defs>
-      <path ref={ch2} fill="none" stroke="#34e0d0" strokeWidth="1.6" filter="url(#osc-glow)" vectorEffect="non-scaling-stroke" opacity="0.9" />
-      <path ref={ch1} fill="none" stroke="#f2d230" strokeWidth="2" filter="url(#osc-glow)" vectorEffect="non-scaling-stroke" />
+      <path ref={ch2} fill="none" stroke="#34e0d0" strokeWidth="1.3" filter="url(#osc-glow)" vectorEffect="non-scaling-stroke" opacity="0.7" />
+      <path ref={ch1} fill="none" stroke="#f2d230" strokeWidth="1.6" filter="url(#osc-glow)" vectorEffect="non-scaling-stroke" opacity="0.85" />
     </svg>
   );
 }
