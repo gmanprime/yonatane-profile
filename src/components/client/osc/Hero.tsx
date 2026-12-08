@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { formatHref, formatUrlLabel } from "@/lib/utils/url";
-import { Waveform } from "./Waveform";
+import { CountUp, Typewriter } from "./HeroFx";
 import { Icon, formatLocation, lede, str } from "./helpers";
 import s from "../osc.module.css";
 
@@ -19,6 +19,8 @@ interface HeroProps {
   picture?: Record<string, unknown> | null;
   fallbackName: string;
   readouts: Readout[];
+  /** Current role, shown in the spec card. */
+  current?: { role: string; org?: string } | null;
   focus: string[];
   pdfUrl: string;
   blogPath: string | null;
@@ -32,6 +34,7 @@ export function Hero({
   picture,
   fallbackName,
   readouts,
+  current,
   focus,
   pdfUrl,
   blogPath,
@@ -110,8 +113,7 @@ export function Hero({
               className={`${s.heroHeadline} ${s.enter}`}
               style={{ ["--d" as string]: "180ms" }}
             >
-              {headline}
-              <span className={s.cursor} aria-hidden="true" />
+              <Typewriter text={headline} delay={650} />
             </p>
           )}
 
@@ -186,50 +188,33 @@ export function Hero({
           aria-label="Profile snapshot"
         >
           <div className={s.scopeHeader}>
-            <span>YE-SCOPE · 2CH</span>
+            <span>YE-01 · Spec sheet</span>
             <span className={s.scopeHeaderRight}>
-              <span className={s.scopeRun}>● RUN</span>
-              <span>AUTO</span>
+              <span className={s.scopeRun}>● Online</span>
             </span>
           </div>
 
-          <div className={s.scopeScreen} aria-hidden="true">
-            <Waveform className={s.scopeWave} />
-            <span className={`${s.signalLabel} ${s.scopeCh1}`}>CH1</span>
-            <span className={`${s.signalLabel} ${s.scopeCh2}`}>CH2</span>
-          </div>
+          {current && (
+            <div className={s.nowRow}>
+              <span className={s.label}>Now</span>
+              <span className={s.nowRole}>{current.role}</span>
+              {current.org && <span className={s.nowOrg}>@ {current.org}</span>}
+            </div>
+          )}
 
           {readouts.length > 0 && (
             <dl className={s.scopeReadouts}>
-              {readouts.map((r) => (
+              {readouts.map((r, i) => (
                 <div key={r.label} className={s.readout}>
-                  <dd className={s.readoutValue} style={{ margin: 0 }}>
-                    {r.value}
+                  <dt className={s.readoutLabel}>{r.label}</dt>
+                  <dd className={s.readoutValue}>
+                    <CountUp value={r.value} delay={500 + i * 120} />
                     {r.unit && <span>{r.unit}</span>}
                   </dd>
-                  <dt className={s.readoutLabel}>{r.label}</dt>
                 </div>
               ))}
             </dl>
           )}
-
-          <div className={s.scopeKnobs} aria-hidden="true">
-            <span className={s.label}>10 ms/div · 2 V/div</span>
-            <span className={s.knobs}>
-              <span
-                className={s.knob}
-                style={{ ["--rot" as string]: "-40deg" }}
-              />
-              <span
-                className={s.knob}
-                style={{ ["--rot" as string]: "25deg" }}
-              />
-              <span
-                className={s.knob}
-                style={{ ["--rot" as string]: "110deg" }}
-              />
-            </span>
-          </div>
         </div>
       </div>
     </header>

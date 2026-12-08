@@ -6,6 +6,7 @@ import { Icon } from './helpers';
 import type { SiteNavData } from './nav';
 import { SmoothScroll } from './SmoothScroll';
 import { BackToTop } from './BackToTop';
+import { SiteTraces } from './HeroFx';
 import s from '../osc.module.css';
 
 export type { NavEntry } from './nav';
@@ -119,6 +120,7 @@ export function TopBar({
     <>
       {/* Page-level scroll chrome lives here because every public page renders TopBar. */}
       <SmoothScroll />
+      <SiteTraces />
       <BackToTop />
       <div className={s.progress} ref={progressRef} aria-hidden="true" />
       <div className={`${s.topBar} ${hidden ? s.topBarHidden : ''}`}>

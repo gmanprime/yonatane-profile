@@ -93,6 +93,17 @@ export const ProfileRenderer: React.FC<ProfileRendererProps> = ({ profile, portf
     return out.slice(0, 4);
   }, [profile.sections, portfolioArticles.length, year]);
 
+  // Current role for the hero spec card: the entry marked "present", else the first one.
+  const current = useMemo(() => {
+    const sec = profile.sections.find((x) => ['experience', 'work'].includes(x.type.toLowerCase()));
+    const items = sec?.items || [];
+    const pick =
+      items.find((it) => /present|current|now/i.test(str(it.data.period) || str(it.data.date))) || items[0];
+    if (!pick) return null;
+    const role = str(pick.data.position) || str(pick.data.name);
+    return role ? { role, org: str(pick.data.company) || undefined } : null;
+  }, [profile.sections]);
+
   // Hero focus chips: the skill category names (data-driven, no hardcoded claims)
   const focus = useMemo(() => {
     const skills = profile.sections.find((sec) => sec.type.toLowerCase() === 'skills')?.items || [];
@@ -117,6 +128,7 @@ export const ProfileRenderer: React.FC<ProfileRendererProps> = ({ profile, portf
           picture={profile.picture}
           fallbackName={name}
           readouts={readouts}
+          current={current}
           focus={focus}
           pdfUrl={pdfUrl}
           blogPath={blogPath}
