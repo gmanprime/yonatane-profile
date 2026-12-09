@@ -501,8 +501,8 @@ export default function AdminPortfolioPage() {
               style={{
                 width: 24,
                 height: 24,
-                border: '2px solid rgba(56, 189, 248, 0.2)',
-                borderTopColor: '#38bdf8',
+                border: '2px solid rgba(52, 224, 208, 0.2)',
+                borderTopColor: '#34e0d0',
                 borderRadius: '50%',
                 animation: 'spin 0.7s linear infinite',
               }}
@@ -576,8 +576,8 @@ export default function AdminPortfolioPage() {
                         fontWeight: 600,
                         padding: '0.2rem 0.6rem',
                         borderRadius: '9999px',
-                        background: art.status === 'published' ? 'rgba(16, 185, 129, 0.9)' : 'rgba(245, 158, 11, 0.9)',
-                        color: '#ffffff',
+                        background: art.status === 'published' ? 'rgba(74, 222, 128, 0.9)' : 'rgba(245, 158, 11, 0.9)',
+                        color: '#e6ebe8',
                         backdropFilter: 'blur(4px)',
                       }}
                     >
@@ -695,7 +695,7 @@ export default function AdminPortfolioPage() {
                             {art.title}
                           </Link>
                           {art.subtitle && (
-                            <div style={{ fontSize: '0.75rem', color: '#64748b', maxWidth: 300, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                            <div style={{ fontSize: '0.75rem', color: '#6b7570', maxWidth: 300, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                               {art.subtitle}
                             </div>
                           )}
@@ -709,9 +709,9 @@ export default function AdminPortfolioPage() {
                           fontWeight: 600,
                           padding: '0.2rem 0.55rem',
                           borderRadius: '9999px',
-                          background: art.status === 'published' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(245, 158, 11, 0.15)',
-                          color: art.status === 'published' ? '#34d399' : '#fbbf24',
-                          border: art.status === 'published' ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(245, 158, 11, 0.3)',
+                          background: art.status === 'published' ? 'rgba(74, 222, 128, 0.15)' : 'rgba(245, 158, 11, 0.15)',
+                          color: art.status === 'published' ? '#4ade80' : '#fbbf24',
+                          border: art.status === 'published' ? '1px solid rgba(74, 222, 128, 0.3)' : '1px solid rgba(245, 158, 11, 0.3)',
                         }}
                       >
                         {art.status === 'published' ? '● Published' : '○ Draft'}
@@ -719,9 +719,9 @@ export default function AdminPortfolioPage() {
                     </td>
                     <td>
                       {projectName ? (
-                        <span style={{ fontSize: '0.78rem', color: '#38bdf8' }}>{projectName}</span>
+                        <span style={{ fontSize: '0.78rem', color: '#34e0d0' }}>{projectName}</span>
                       ) : (
-                        <span style={{ fontSize: '0.78rem', color: '#64748b' }}>—</span>
+                        <span style={{ fontSize: '0.78rem', color: '#6b7570' }}>—</span>
                       )}
                     </td>
                     <td>
@@ -733,8 +733,8 @@ export default function AdminPortfolioPage() {
                         ))}
                       </div>
                     </td>
-                    <td style={{ color: '#94a3b8' }}>~{readingTime} min</td>
-                    <td style={{ color: '#64748b', fontSize: '0.8rem' }}>
+                    <td style={{ color: '#9ba5a0' }}>~{readingTime} min</td>
+                    <td style={{ color: '#6b7570', fontSize: '0.8rem' }}>
                       {new Date(art.updatedAt || art.createdAt).toLocaleDateString('en-US', {
                         month: 'short',
                         day: 'numeric',
@@ -843,7 +843,7 @@ export default function AdminPortfolioPage() {
                 <div className={styles.formGroup}>
                   <label className={styles.label}>Initial Publication Status</label>
                   <div style={{ display: 'flex', gap: '0.75rem' }}>
-                    <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem', color: '#cbd5e1', cursor: 'pointer' }}>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem', color: '#c4ccc8', cursor: 'pointer' }}>
                       <input
                         type="radio"
                         name="initialStatus"
@@ -852,7 +852,7 @@ export default function AdminPortfolioPage() {
                       />
                       <span>Draft (Private)</span>
                     </label>
-                    <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem', color: '#cbd5e1', cursor: 'pointer' }}>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem', color: '#c4ccc8', cursor: 'pointer' }}>
                       <input
                         type="radio"
                         name="initialStatus"
@@ -895,13 +895,13 @@ export default function AdminPortfolioPage() {
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}
-                style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', fontSize: '1.2rem' }}
+                style={{ background: 'none', border: 'none', color: '#9ba5a0', cursor: 'pointer', fontSize: '1.2rem' }}
               >
                 ×
               </button>
             </div>
             <div style={{ padding: '1.5rem' }}>
-              <p style={{ color: '#cbd5e1', fontSize: '0.9rem', lineHeight: 1.5, margin: '0 0 1.25rem' }}>
+              <p style={{ color: '#c4ccc8', fontSize: '0.9rem', lineHeight: 1.5, margin: '0 0 1.25rem' }}>
                 Are you sure you want to permanently delete <strong>&ldquo;{deleteTarget.title}&rdquo;</strong>? This action cannot be undone.
               </p>
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.65rem' }}>

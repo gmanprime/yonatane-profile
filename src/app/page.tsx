@@ -66,12 +66,12 @@ export default async function HomePage() {
                 width: '64px',
                 height: '64px',
                 borderRadius: '16px',
-                background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+                background: '#f2d230',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 margin: '0 auto 1.5rem',
-                color: '#ffffff',
+                color: '#14130a',
               }}
             >
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -93,8 +93,8 @@ export default async function HomePage() {
                 style={{
                   padding: '0.75rem 1.5rem',
                   borderRadius: '9999px',
-                  background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
-                  color: '#ffffff',
+                  background: '#f2d230',
+                  color: '#14130a',
                   fontWeight: 600,
                   fontSize: '0.9rem',
                   textDecoration: 'none',

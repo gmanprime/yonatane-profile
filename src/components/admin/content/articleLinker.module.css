@@ -23,7 +23,7 @@
 }
 
 .linkerIcon {
-  color: #38bdf8;
+  color: var(--a-info);
   display: flex;
   align-items: center;
 }
@@ -31,7 +31,7 @@
 .linkerLabel {
   font-size: 0.82rem;
   font-weight: 700;
-  color: #e2e8f0;
+  color: var(--a-text);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -40,8 +40,8 @@
   font-size: 0.7rem;
   padding: 0.1rem 0.45rem;
   border-radius: 9999px;
-  background: rgba(56, 189, 248, 0.12);
-  color: #38bdf8;
+  background: rgba(52, 224, 208, 0.12);
+  color: var(--a-info);
   font-weight: 600;
 }
 
@@ -49,9 +49,9 @@
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  color: #38bdf8;
+  background: rgba(52, 224, 208, 0.1);
+  border: 1px solid rgba(52, 224, 208, 0.25);
+  color: var(--a-info);
   padding: 0.3rem 0.65rem;
   border-radius: 6px;
   font-size: 0.75rem;
@@ -61,8 +61,8 @@
 }
 
 .linkAddBtn:hover {
-  background: rgba(56, 189, 248, 0.2);
-  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(52, 224, 208, 0.2);
+  border-color: rgba(52, 224, 208, 0.4);
 }
 
 .linkAddBtn:disabled {
@@ -83,7 +83,7 @@
   border: 1px dashed rgba(255, 255, 255, 0.08);
   border-radius: 8px;
   font-size: 0.78rem;
-  color: #64748b;
+  color: var(--a-faint);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -116,7 +116,7 @@
 .articleTitle {
   font-size: 0.82rem;
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--a-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -143,15 +143,15 @@
 }
 
 .publishedPill {
-  background: rgba(16, 185, 129, 0.12);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  background: rgba(74, 222, 128, 0.12);
+  color: var(--a-ok);
+  border: 1px solid rgba(74, 222, 128, 0.25);
 }
 
 .draftPill {
-  background: rgba(148, 163, 184, 0.12);
-  color: #94a3b8;
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(155, 165, 160, 0.12);
+  color: var(--a-muted);
+  border: 1px solid rgba(155, 165, 160, 0.2);
 }
 
 .articleActions {
@@ -162,7 +162,7 @@
 }
 
 .viewArticleBtn {
-  color: #94a3b8;
+  color: var(--a-muted);
   font-size: 0.72rem;
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
@@ -173,7 +173,7 @@
 }
 
 .viewArticleBtn:hover {
-  color: #f8fafc;
+  color: var(--a-text);
   background: rgba(255, 255, 255, 0.06);
 }
 
@@ -207,7 +207,7 @@
 }
 
 .modalContent {
-  background: #0d1322;
+  background: var(--a-surface);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 12px;
   width: 100%;
@@ -230,14 +230,14 @@
 .modalTitle {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--a-text);
   margin: 0;
 }
 
 .modalCloseBtn {
   background: transparent;
   border: none;
-  color: #64748b;
+  color: var(--a-faint);
   font-size: 1.2rem;
   cursor: pointer;
   padding: 0.2rem;
@@ -245,7 +245,7 @@
 }
 
 .modalCloseBtn:hover {
-  color: #f8fafc;
+  color: var(--a-text);
 }
 
 .modalSearch {
@@ -256,17 +256,17 @@
 .searchInput {
   width: 100%;
   padding: 0.5rem 0.75rem;
-  background: #080c16;
+  background: var(--a-bg);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 6px;
-  color: #f8fafc;
+  color: var(--a-text);
   font-size: 0.82rem;
   outline: none;
 }
 
 .searchInput:focus {
-  border-color: #38bdf8;
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+  border-color: var(--a-info);
+  box-shadow: 0 0 0 2px rgba(52, 224, 208, 0.2);
 }
 
 .modalList {
@@ -292,8 +292,8 @@
 }
 
 .modalItem:hover {
-  background: rgba(56, 189, 248, 0.06);
-  border-color: rgba(56, 189, 248, 0.2);
+  background: rgba(52, 224, 208, 0.06);
+  border-color: rgba(52, 224, 208, 0.2);
 }
 
 .modalItemLinked {
@@ -310,7 +310,7 @@
 .modalItemTitle {
   font-size: 0.82rem;
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--a-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -318,7 +318,7 @@
 
 .modalItemSubtitle {
   font-size: 0.72rem;
-  color: #94a3b8;
+  color: var(--a-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -335,7 +335,7 @@
 .modalCancelBtn {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #cbd5e1;
+  color: var(--a-text-2);
   padding: 0.35rem 0.85rem;
   border-radius: 6px;
   font-size: 0.8rem;
@@ -345,5 +345,5 @@
 
 .modalCancelBtn:hover {
   background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  color: var(--a-text);
 }

@@ -3,6 +3,7 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { startAdminSession } from '@/lib/auth/session-policy';
 import styles from './invite.module.css';
 
 interface InviteValidationData {
@@ -141,6 +142,7 @@ function InviteAcceptForm() {
         throw new Error(data.error || 'Failed to complete registration');
       }
 
+      startAdminSession(false);
       setSuccessMsg('Account registered successfully! Redirecting to admin portal...');
       setTimeout(() => {
         router.push('/admin');
@@ -227,7 +229,7 @@ function InviteAcceptForm() {
         {/* Invited Account Details */}
         <div className={styles.inviteInfoBanner}>
           <div>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Invited Account</div>
+            <div style={{ fontSize: '0.75rem', color: '#9ba5a0' }}>Invited Account</div>
             <div className={styles.inviteEmailText}>{inviteData.email}</div>
           </div>
           {inviteData.role && (

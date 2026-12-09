@@ -485,8 +485,8 @@ export default function AdminProfileStudioPage() {
 
   if (loading) {
     return (
-      <div style={{ textAlign: 'center', padding: '5rem 0', color: '#94a3b8' }}>
-        <div style={{ display: 'inline-block', width: '36px', height: '36px', border: '3px solid rgba(59,130,246,0.3)', borderTopColor: '#3b82f6', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+      <div style={{ textAlign: 'center', padding: '5rem 0', color: '#9ba5a0' }}>
+        <div style={{ display: 'inline-block', width: '36px', height: '36px', border: '3px solid rgba(242, 210, 48,0.3)', borderTopColor: '#f2d230', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
         <p style={{ marginTop: '1rem', fontSize: '0.9rem' }}>Loading Profile Composition Studio...</p>
       </div>
     );
@@ -501,9 +501,9 @@ export default function AdminProfileStudioPage() {
             position: 'fixed',
             bottom: '5.5rem',
             right: '2rem',
-            background: 'rgba(15, 23, 42, 0.95)',
-            border: '1px solid rgba(59, 130, 246, 0.4)',
-            color: '#93c5fd',
+            background: 'rgba(15, 18, 17, 0.95)',
+            border: '1px solid rgba(242, 210, 48, 0.4)',
+            color: '#8ff0e6',
             padding: '0.75rem 1.25rem',
             borderRadius: '10px',
             fontSize: '0.875rem',
@@ -537,7 +537,7 @@ export default function AdminProfileStudioPage() {
               <button
                 type="button"
                 onClick={copyStealthUrl}
-                style={{ background: 'transparent', border: 'none', color: '#93c5fd', cursor: 'pointer', padding: 0, display: 'flex' }}
+                style={{ background: 'transparent', border: 'none', color: '#8ff0e6', cursor: 'pointer', padding: 0, display: 'flex' }}
                 title="Copy stealth link"
               >
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -614,7 +614,7 @@ export default function AdminProfileStudioPage() {
           <div className={styles.formField}>
             <label className={styles.formLabel}>
               <span>Stealth URL Slug</span>
-              <span style={{ color: '#64748b', fontSize: '0.725rem' }}>8-char opaque identifier</span>
+              <span style={{ color: '#6b7570', fontSize: '0.725rem' }}>8-char opaque identifier</span>
             </label>
             <div className={styles.hashInputWrapper}>
               <input
@@ -690,10 +690,10 @@ export default function AdminProfileStudioPage() {
           <div className={`${styles.formField} ${styles.formFieldFull}`}>
             <div className={styles.switchRow}>
               <div>
-                <div style={{ fontSize: '0.875rem', fontWeight: 600, color: '#ffffff' }}>
+                <div style={{ fontSize: '0.875rem', fontWeight: 600, color: '#e6ebe8' }}>
                   Make Primary / Default Profile
                 </div>
-                <div style={{ fontSize: '0.775rem', color: '#94a3b8' }}>
+                <div style={{ fontSize: '0.775rem', color: '#9ba5a0' }}>
                   Traffic arriving at the domain root will automatically render this profile.
                 </div>
               </div>
@@ -718,15 +718,15 @@ export default function AdminProfileStudioPage() {
       <section style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
         <div className={styles.compositionHeader}>
           <div>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#ffffff', margin: 0 }}>
+            <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#e6ebe8', margin: 0 }}>
               Section Composition & Cherry-Picking Studio
             </h3>
-            <p style={{ fontSize: '0.85rem', color: '#94a3b8', marginTop: '0.25rem' }}>
+            <p style={{ fontSize: '0.85rem', color: '#9ba5a0', marginTop: '0.25rem' }}>
               Choose which sections appear in this profile and cherry-pick specific jobs, skills, or projects.
             </p>
           </div>
           {currentDataset && (
-            <span style={{ fontSize: '0.8rem', background: 'rgba(59, 130, 246, 0.15)', color: '#93c5fd', padding: '0.3rem 0.75rem', borderRadius: '8px', border: '1px solid rgba(59, 130, 246, 0.3)' }}>
+            <span style={{ fontSize: '0.8rem', background: 'rgba(242, 210, 48, 0.15)', color: '#8ff0e6', padding: '0.3rem 0.75rem', borderRadius: '8px', border: '1px solid rgba(242, 210, 48, 0.3)' }}>
               Source: <strong>{currentDataset.name}</strong>
             </span>
           )}
@@ -810,7 +810,7 @@ export default function AdminProfileStudioPage() {
                         onClick={() => toggleSectionVisibility(sec.sectionId)}
                         className={styles.ctrlBtn}
                         title={sec.visible ? 'Hide Section' : 'Show Section'}
-                        style={{ color: sec.visible ? '#34d399' : '#f87171' }}
+                        style={{ color: sec.visible ? '#4ade80' : '#f87171' }}
                       >
                         {sec.visible ? (
                           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -944,7 +944,7 @@ export default function AdminProfileStudioPage() {
                                   </div>
                                 </div>
 
-                                <div style={{ fontSize: '0.75rem', fontWeight: 600, color: isSelected ? '#60a5fa' : '#64748b' }}>
+                                <div style={{ fontSize: '0.75rem', fontWeight: 600, color: isSelected ? '#34e0d0' : '#6b7570' }}>
                                   {isSelected ? 'Included' : 'Excluded'}
                                 </div>
                               </div>
@@ -952,7 +952,7 @@ export default function AdminProfileStudioPage() {
                           })}
                         </div>
                       ) : (
-                        <div style={{ textAlign: 'center', padding: '1rem', color: '#64748b', fontStyle: 'italic', fontSize: '0.85rem' }}>
+                        <div style={{ textAlign: 'center', padding: '1rem', color: '#6b7570', fontStyle: 'italic', fontSize: '0.85rem' }}>
                           No items present in this section.
                         </div>
                       )}
@@ -963,8 +963,8 @@ export default function AdminProfileStudioPage() {
             })}
           </div>
         ) : (
-          <div style={{ background: 'rgba(15, 23, 42, 0.5)', border: '1px dashed rgba(255, 255, 255, 0.1)', borderRadius: '14px', padding: '2.5rem', textAlign: 'center' }}>
-            <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>
+          <div style={{ background: 'rgba(15, 18, 17, 0.5)', border: '1px dashed rgba(255, 255, 255, 0.1)', borderRadius: '14px', padding: '2.5rem', textAlign: 'center' }}>
+            <p style={{ color: '#9ba5a0', fontSize: '0.875rem' }}>
               No dataset currently linked to this profile. Select a dataset above to configure section composition.
             </p>
           </div>
@@ -984,7 +984,7 @@ export default function AdminProfileStudioPage() {
               <span>Unsaved composition changes</span>
             </div>
           ) : (
-            <div style={{ fontSize: '0.8rem', color: '#34d399', display: 'flex', alignItems: 'center', gap: '0.35rem', fontWeight: 600 }}>
+            <div style={{ fontSize: '0.8rem', color: '#4ade80', display: 'flex', alignItems: 'center', gap: '0.35rem', fontWeight: 600 }}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
@@ -1005,7 +1005,7 @@ export default function AdminProfileStudioPage() {
           >
             {saving ? (
               <>
-                <div style={{ width: '14px', height: '14px', border: '2px solid rgba(255,255,255,0.3)', borderTopColor: '#ffffff', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+                <div style={{ width: '14px', height: '14px', border: '2px solid rgba(255,255,255,0.3)', borderTopColor: '#e6ebe8', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
                 <span>Saving Studio...</span>
               </>
             ) : (
@@ -1079,7 +1079,7 @@ export default function AdminProfileStudioPage() {
               <div>
                 <h3 className={modalStyles.modalTitle}>Resolved Profile Preview</h3>
                 <p className={modalStyles.modalSubtitle}>
-                  Simulating live output for <code style={{ color: '#60a5fa' }}>/p/{hash}</code>
+                  Simulating live output for <code style={{ color: '#34e0d0' }}>/p/{hash}</code>
                 </p>
               </div>
               <button onClick={() => setShowPreviewModal(false)} className={modalStyles.closeBtn}>
@@ -1091,8 +1091,8 @@ export default function AdminProfileStudioPage() {
             </div>
 
             {previewLoading ? (
-              <div style={{ textAlign: 'center', padding: '3rem 0', color: '#94a3b8' }}>
-                <div style={{ display: 'inline-block', width: '28px', height: '28px', border: '3px solid rgba(59,130,246,0.3)', borderTopColor: '#3b82f6', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+              <div style={{ textAlign: 'center', padding: '3rem 0', color: '#9ba5a0' }}>
+                <div style={{ display: 'inline-block', width: '28px', height: '28px', border: '3px solid rgba(242, 210, 48,0.3)', borderTopColor: '#f2d230', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
                 <p style={{ marginTop: '0.5rem', fontSize: '0.85rem' }}>Resolving profile sections...</p>
               </div>
             ) : previewData ? (
@@ -1105,7 +1105,7 @@ export default function AdminProfileStudioPage() {
                   <div className={modalStyles.previewCandidateDetails}>
                     <span className={modalStyles.previewCandidateName}>{previewData.basics?.name || 'Yonatan Elias'}</span>
                     <span className={modalStyles.previewCandidateHeadline}>{previewData.basics?.headline || 'AI Systems Engineer & Full-Stack Architect'}</span>
-                    <span style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                    <span style={{ fontSize: '0.75rem', color: '#6b7570' }}>
                       {previewData.basics?.email} • {previewData.basics?.location}
                     </span>
                   </div>
@@ -1119,11 +1119,11 @@ export default function AdminProfileStudioPage() {
                         <div className={modalStyles.previewSectionHeader}>
                           <span className={modalStyles.previewSectionTitle}>
                             <span>{sec.title}</span>
-                            <span style={{ fontSize: '0.7rem', color: '#94a3b8', background: 'rgba(255,255,255,0.06)', padding: '0.1rem 0.4rem', borderRadius: '4px' }}>
+                            <span style={{ fontSize: '0.7rem', color: '#9ba5a0', background: 'rgba(255,255,255,0.06)', padding: '0.1rem 0.4rem', borderRadius: '4px' }}>
                               {sec.type}
                             </span>
                           </span>
-                          <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+                          <span style={{ fontSize: '0.75rem', color: '#9ba5a0' }}>
                             {sec.items?.length || 0} items active
                           </span>
                         </div>
@@ -1137,12 +1137,12 @@ export default function AdminProfileStudioPage() {
                               return (
                                 <div key={it.id} className={modalStyles.previewItemRow}>
                                   <span style={{ fontWeight: 600 }}>{title}</span>
-                                  <span style={{ color: '#94a3b8' }}>{sub}</span>
+                                  <span style={{ color: '#9ba5a0' }}>{sub}</span>
                                 </div>
                               );
                             })
                           ) : (
-                            <span style={{ fontSize: '0.8rem', color: '#64748b', fontStyle: 'italic' }}>
+                            <span style={{ fontSize: '0.8rem', color: '#6b7570', fontStyle: 'italic' }}>
                               No items selected for this section.
                             </span>
                           )}
@@ -1150,7 +1150,7 @@ export default function AdminProfileStudioPage() {
                       </div>
                     ))
                   ) : (
-                    <div style={{ textAlign: 'center', padding: '1.5rem', color: '#94a3b8', fontStyle: 'italic' }}>
+                    <div style={{ textAlign: 'center', padding: '1.5rem', color: '#9ba5a0', fontStyle: 'italic' }}>
                       No sections enabled on this profile.
                     </div>
                   )}

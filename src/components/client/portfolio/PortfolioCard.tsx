@@ -51,7 +51,7 @@ export const PortfolioCard: React.FC<PortfolioCardProps> = ({ article, hash }) =
       <div className={styles.cardCoverWrapper}>
         {coverImageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={coverImageUrl} alt={title} className={styles.cardCoverImg} />
+          <img src={coverImageUrl} alt="" loading="lazy" className={styles.cardCoverImg} />
         ) : (
           <div className={styles.cardCoverPlaceholder}>
             <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -82,37 +82,23 @@ export const PortfolioCard: React.FC<PortfolioCardProps> = ({ article, hash }) =
                 <polyline points="2 17 12 22 22 17" />
                 <polyline points="2 12 12 17 22 12" />
               </svg>
-              <span>Project: {projectName}</span>
+              <span>↳ {projectName}</span>
             </div>
           )}
 
           {tags && tags.length > 0 && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginBottom: '0.5rem' }}>
+            <div className={styles.cardTags}>
               {tags.slice(0, 3).map((tag, tIdx) => (
-                <span
-                  key={tIdx}
-                  style={{
-                    fontSize: '0.725rem',
-                    fontFamily: 'var(--theme-font-mono)',
-                    color: 'var(--theme-muted)',
-                    background: 'color-mix(in srgb, var(--theme-border) 60%, transparent)',
-                    padding: '0.1rem 0.4rem',
-                    borderRadius: '4px',
-                  }}
-                >
-                  #{tag}
+                <span key={tIdx} className={styles.cardTag}>
+                  {tag}
                 </span>
               ))}
-              {tags.length > 3 && (
-                <span style={{ fontSize: '0.725rem', color: 'var(--theme-muted)' }}>
-                  +{tags.length - 3}
-                </span>
-              )}
+              {tags.length > 3 && <span className={styles.cardTag}>+{tags.length - 3}</span>}
             </div>
           )}
 
           <div className={styles.readMoreRow}>
-            <span>Read Case Study</span>
+            <span>Read case study</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />

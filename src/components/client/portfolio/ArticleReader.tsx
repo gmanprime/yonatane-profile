@@ -112,26 +112,16 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
   return (
     <article className={styles.readerContainer}>
       {/* Navigation Top Bar */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '2rem' }}>
+      <div className={styles.readerNav}>
         <Link href={galleryPath} className={styles.backHomeLink}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <polyline points="15 18 9 12 15 6" />
           </svg>
-          <span>All Case Studies</span>
+          <span>All case studies</span>
         </Link>
 
-        <Link
-          href={homePath}
-          style={{
-            fontSize: '0.85rem',
-            color: 'var(--theme-muted)',
-            textDecoration: 'none',
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.35rem',
-          }}
-        >
-          <span>View Resume Profile</span>
+        <Link href={homePath} className={styles.readerNavHome}>
+          <span>{authorName}</span>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="12 5 19 12 12 19" />
@@ -164,34 +154,23 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
               </div>
             )}
             <div>
-              <div style={{ fontWeight: 600, color: 'var(--theme-text)', lineHeight: 1.2 }}>{authorName}</div>
-              <div style={{ fontSize: '0.775rem', color: 'var(--theme-muted)' }}>{authorHeadline}</div>
+              <div style={{ fontWeight: 600, color: 'var(--text)', lineHeight: 1.25 }}>{authorName}</div>
+              <div style={{ fontSize: '0.78rem', color: 'var(--faint)' }}>{authorHeadline}</div>
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', fontFamily: 'var(--theme-font-mono)', fontSize: '0.8rem' }}>
-            {formattedDate && <span>{formattedDate}</span>}
-            <span>•</span>
-            <span>{readingTime} min read ({wordCount} words)</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            {formattedDate && <span style={{ color: 'var(--ch1)' }}>{formattedDate}</span>}
+            <span>{readingTime} min · {wordCount} words</span>
           </div>
         </div>
 
         {/* Tag Chips */}
         {tags && tags.length > 0 && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '1.5rem' }}>
+          <div className={styles.readerTags}>
             {tags.map((tag, idx) => (
-              <span
-                key={idx}
-                style={{
-                  fontSize: '0.8rem',
-                  fontFamily: 'var(--theme-font-mono)',
-                  color: 'var(--theme-accent)',
-                  background: 'color-mix(in srgb, var(--theme-accent) 12%, transparent)',
-                  padding: '0.2rem 0.6rem',
-                  borderRadius: '9999px',
-                }}
-              >
-                #{tag}
+              <span key={idx} className={styles.readerTag}>
+                {tag}
               </span>
             ))}
           </div>
@@ -201,13 +180,11 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
         {projectName && (
           <div className={styles.linkedProjectCallout}>
             <div>
-              <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--theme-muted)', fontWeight: 600 }}>
-                Featured Engineering Project
-              </span>
+              <span className={styles.projectCalloutLabel}>Related project</span>
               <div className={styles.projectCalloutTitle}>{projectName}</div>
             </div>
-            <Link href={`${homePath}#section-projects`} className={styles.projectCalloutLink}>
-              <span>View in Resume Profile</span>
+            <Link href={projectItem?.id ? `${homePath}#project-${projectItem.id}` : homePath} className={styles.projectCalloutLink}>
+              <span>View on profile</span>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />
@@ -275,14 +252,14 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
       </header>
 
       {/* Rendered Markdown Body */}
-      <MarkdownPreview content={markdownBody} />
+      <div className={styles.readerBody}>
+        <MarkdownPreview content={markdownBody} />
+      </div>
 
       {/* Reader Footer with Share & CTAs */}
       <footer className={styles.readerFooter}>
         <div className={styles.shareSection}>
-          <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--theme-text)' }}>
-            Share this case study
-          </span>
+          <span className={styles.shareLabel}>Share this case study</span>
           <div className={styles.shareButtons}>
             <button
               type="button"
@@ -292,7 +269,7 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
             >
               {copied ? (
                 <>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2.5">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="2.5">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span>Copied!</span>
@@ -338,7 +315,7 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: '1rem' }}>
-          <Link href={homePath} className={styles.backHomeLink} style={{ fontSize: '0.9rem', padding: '0.5rem 1.25rem' }}>
+          <Link href={homePath} className={styles.backHomeLink}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <polyline points="15 18 9 12 15 6" />
             </svg>

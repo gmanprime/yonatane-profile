@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { startAdminSession } from '@/lib/auth/session-policy';
 import { createClient } from '@/lib/supabase/client';
 import styles from './login.module.css';
 
@@ -56,6 +57,9 @@ function LoginForm() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
+  // Unticked: signed out after 30 min idle. Ticked: stays signed in until Logout.
+  const [rememberMe, setRememberMe] = useState(false);
+  const idleSignedOut = searchParams.get('reason') === 'idle';
 
   useEffect(() => {
     setIsMounted(true);
@@ -110,6 +114,7 @@ function LoginForm() {
         throw new Error(data.error || 'Authentication failed');
       }
 
+      startAdminSession(rememberMe);
       setSuccessMsg('Authentication successful! Redirecting to admin portal...');
       setTimeout(() => {
         router.push(redirectTo);
@@ -214,6 +219,7 @@ function LoginForm() {
         console.warn('Browser session sync notice:', sessionSyncErr);
       }
 
+      startAdminSession(rememberMe);
       setSuccessMsg('Passkey verified! Redirecting to admin portal...');
       setTimeout(() => {
         window.location.href = redirectTo;
@@ -280,6 +286,7 @@ function LoginForm() {
         console.warn('Browser session sync notice:', sessionSyncErr);
       }
 
+      startAdminSession(rememberMe);
       setSuccessMsg('Emergency master key authenticated! Redirecting...');
       setTimeout(() => {
         window.location.href = redirectTo;
@@ -383,6 +390,16 @@ function LoginForm() {
           <h1 className={styles.cardTitle}>Admin Portal</h1>
           <p className={styles.cardSubtitle}>Secure administration & profile management</p>
         </div>
+
+        {idleSignedOut && !errorMsg && !successMsg && (
+          <div className={styles.alertInfo} role="status">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            <span>You were signed out after 30 minutes of inactivity.</span>
+          </div>
+        )}
 
         {errorMsg && (
           <div className={styles.alertError} role="alert">
@@ -491,7 +508,16 @@ function LoginForm() {
             {fieldErrors.password && (
               <span className={styles.errorMessage}>{fieldErrors.password}</span>
             )}
-            <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '0.4rem' }}>
+            <div className={styles.optionsRow}>
+              <label className={styles.rememberLabel}>
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className={styles.rememberCheckbox}
+                />
+                <span>Remember me</span>
+              </label>
               <button
                 type="button"
                 onClick={() => {
@@ -502,7 +528,7 @@ function LoginForm() {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#60a5fa',
+                  color: '#34e0d0',
                   fontSize: '0.78rem',
                   cursor: 'pointer',
                   padding: 0,
@@ -622,7 +648,7 @@ function LoginForm() {
           >
             <div
               style={{
-                background: '#0d1322',
+                background: '#0f1211',
                 border: '1px solid rgba(255, 255, 255, 0.12)',
                 borderRadius: '12px',
                 padding: '2rem',
@@ -632,7 +658,7 @@ function LoginForm() {
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-                <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#f8fafc', fontWeight: 600 }}>
+                <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#e6ebe8', fontWeight: 600 }}>
                   Reset Password with Master Key
                 </h3>
                 <button
@@ -641,7 +667,7 @@ function LoginForm() {
                   style={{
                     background: 'none',
                     border: 'none',
-                    color: '#94a3b8',
+                    color: '#9ba5a0',
                     cursor: 'pointer',
                     fontSize: '1.25rem',
                     lineHeight: 1,
@@ -651,7 +677,7 @@ function LoginForm() {
                 </button>
               </div>
 
-              <p style={{ fontSize: '0.82rem', color: '#94a3b8', marginBottom: '1.25rem', lineHeight: 1.5 }}>
+              <p style={{ fontSize: '0.82rem', color: '#9ba5a0', marginBottom: '1.25rem', lineHeight: 1.5 }}>
                 Enter your account email, your 6-digit rolling TOTP master authenticator code, and a new password.
               </p>
 
@@ -674,7 +700,7 @@ function LoginForm() {
 
               <form onSubmit={handlePasswordRecovery} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', color: '#94a3b8', marginBottom: '0.35rem' }}>
+                  <label style={{ display: 'block', fontSize: '0.78rem', color: '#9ba5a0', marginBottom: '0.35rem' }}>
                     Account Email
                   </label>
                   <input
@@ -685,11 +711,11 @@ function LoginForm() {
                     required
                     style={{
                       width: '100%',
-                      background: '#080c16',
+                      background: '#0a0c0b',
                       border: '1px solid rgba(255, 255, 255, 0.15)',
                       borderRadius: '6px',
                       padding: '0.65rem 0.85rem',
-                      color: '#f8fafc',
+                      color: '#e6ebe8',
                       fontSize: '0.9rem',
                       outline: 'none',
                     }}
@@ -697,7 +723,7 @@ function LoginForm() {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', color: '#94a3b8', marginBottom: '0.35rem' }}>
+                  <label style={{ display: 'block', fontSize: '0.78rem', color: '#9ba5a0', marginBottom: '0.35rem' }}>
                     6-Digit Master TOTP Code
                   </label>
                   <input
@@ -710,11 +736,11 @@ function LoginForm() {
                     required
                     style={{
                       width: '100%',
-                      background: '#080c16',
+                      background: '#0a0c0b',
                       border: '1px solid rgba(255, 255, 255, 0.15)',
                       borderRadius: '6px',
                       padding: '0.65rem 0.85rem',
-                      color: '#f8fafc',
+                      color: '#e6ebe8',
                       fontFamily: 'monospace',
                       letterSpacing: '0.25em',
                       textAlign: 'center',
@@ -725,7 +751,7 @@ function LoginForm() {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', color: '#94a3b8', marginBottom: '0.35rem' }}>
+                  <label style={{ display: 'block', fontSize: '0.78rem', color: '#9ba5a0', marginBottom: '0.35rem' }}>
                     New Password (min 8 chars)
                   </label>
                   <input
@@ -737,11 +763,11 @@ function LoginForm() {
                     minLength={8}
                     style={{
                       width: '100%',
-                      background: '#080c16',
+                      background: '#0a0c0b',
                       border: '1px solid rgba(255, 255, 255, 0.15)',
                       borderRadius: '6px',
                       padding: '0.65rem 0.85rem',
-                      color: '#f8fafc',
+                      color: '#e6ebe8',
                       fontSize: '0.9rem',
                       outline: 'none',
                     }}
@@ -749,7 +775,7 @@ function LoginForm() {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', color: '#94a3b8', marginBottom: '0.35rem' }}>
+                  <label style={{ display: 'block', fontSize: '0.78rem', color: '#9ba5a0', marginBottom: '0.35rem' }}>
                     Confirm New Password
                   </label>
                   <input
@@ -761,11 +787,11 @@ function LoginForm() {
                     minLength={8}
                     style={{
                       width: '100%',
-                      background: '#080c16',
+                      background: '#0a0c0b',
                       border: '1px solid rgba(255, 255, 255, 0.15)',
                       borderRadius: '6px',
                       padding: '0.65rem 0.85rem',
-                      color: '#f8fafc',
+                      color: '#e6ebe8',
                       fontSize: '0.9rem',
                       outline: 'none',
                     }}
@@ -780,7 +806,7 @@ function LoginForm() {
                       flex: 1,
                       background: 'rgba(255, 255, 255, 0.06)',
                       border: '1px solid rgba(255, 255, 255, 0.1)',
-                      color: '#cbd5e1',
+                      color: '#c4ccc8',
                       borderRadius: '6px',
                       padding: '0.65rem',
                       fontSize: '0.85rem',
@@ -795,9 +821,9 @@ function LoginForm() {
                     disabled={isResettingPassword || resetTotpCode.length !== 6 || newPassword.length < 8}
                     style={{
                       flex: 2,
-                      background: '#2563eb',
+                      background: '#f2d230',
                       border: 'none',
-                      color: '#ffffff',
+                      color: '#14130a',
                       borderRadius: '6px',
                       padding: '0.65rem',
                       fontSize: '0.85rem',

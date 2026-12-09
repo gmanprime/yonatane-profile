@@ -802,7 +802,7 @@ export default function AdminSettingsPage() {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#60a5fa',
+                  color: '#34e0d0',
                   fontSize: '0.8rem',
                   cursor: 'pointer',
                   textDecoration: 'underline',
@@ -824,7 +824,7 @@ export default function AdminSettingsPage() {
                   onChange={(e) => setTotpRecoveryCode(e.target.value.replace(/\D/g, ''))}
                   autoComplete="one-time-code"
                 />
-                <span style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.25rem' }}>
+                <span style={{ fontSize: '0.75rem', color: '#9ba5a0', marginTop: '0.25rem' }}>
                   Enter the active 6-digit rolling code from your authenticator app to authorize this password reset.
                 </span>
               </div>
@@ -936,10 +936,10 @@ export default function AdminSettingsPage() {
             <div className={styles.totpActiveCard}>
               <div className={styles.totpStatusRow}>
                 <div>
-                  <div style={{ fontWeight: 600, color: '#f1f5f9', fontSize: '0.9rem' }}>
+                  <div style={{ fontWeight: 600, color: '#e6ebe8', fontSize: '0.9rem' }}>
                     Master TOTP Protected
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.2rem' }}>
+                  <div style={{ fontSize: '0.75rem', color: '#9ba5a0', marginTop: '0.2rem' }}>
                     Enrolled authenticator application generates 6-digit rolling codes accepted during root recovery sign-in.
                   </div>
                 </div>
@@ -974,7 +974,7 @@ export default function AdminSettingsPage() {
 
           {totpSetupData && (
             <div className={styles.totpSetupBox}>
-              <div style={{ fontSize: '0.8rem', color: '#cbd5e1' }}>
+              <div style={{ fontSize: '0.8rem', color: '#c4ccc8' }}>
                 1. Scan this QR code in your Authenticator app:
               </div>
               <div className={styles.totpQrWrapper}>
@@ -985,7 +985,7 @@ export default function AdminSettingsPage() {
                 />
               </div>
 
-              <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+              <div style={{ fontSize: '0.78rem', color: '#9ba5a0' }}>
                 Manual Setup Key:
               </div>
               <div className={styles.secretBox}>
@@ -1248,7 +1248,7 @@ export default function AdminSettingsPage() {
               <tbody>
                 {invites.length === 0 ? (
                   <tr>
-                    <td colSpan={6} style={{ textAlign: 'center', padding: '1.5rem', color: '#9ca3af' }}>
+                    <td colSpan={6} style={{ textAlign: 'center', padding: '1.5rem', color: '#9ba5a0' }}>
                       No active or historical invitations found.
                     </td>
                   </tr>
@@ -1274,10 +1274,10 @@ export default function AdminSettingsPage() {
                           {inv.status}
                         </span>
                       </td>
-                      <td style={{ fontSize: '0.75rem', color: '#9ca3af' }}>
+                      <td style={{ fontSize: '0.75rem', color: '#9ba5a0' }}>
                         {new Date(inv.createdAt).toLocaleString()}
                       </td>
-                      <td style={{ fontSize: '0.75rem', color: '#9ca3af' }}>
+                      <td style={{ fontSize: '0.75rem', color: '#9ba5a0' }}>
                         {new Date(inv.expiresAt).toLocaleString()}
                       </td>
                       <td>
@@ -1340,13 +1340,13 @@ export default function AdminSettingsPage() {
               <tbody>
                 {isLoadingLogs ? (
                   <tr>
-                    <td colSpan={4} style={{ textAlign: 'center', padding: '1.5rem', color: '#9ca3af' }}>
+                    <td colSpan={4} style={{ textAlign: 'center', padding: '1.5rem', color: '#9ba5a0' }}>
                       Loading audit events...
                     </td>
                   </tr>
                 ) : securityLogs.length === 0 ? (
                   <tr>
-                    <td colSpan={4} style={{ textAlign: 'center', padding: '1.5rem', color: '#9ca3af' }}>
+                    <td colSpan={4} style={{ textAlign: 'center', padding: '1.5rem', color: '#9ba5a0' }}>
                       No recent security audit events recorded.
                     </td>
                   </tr>
@@ -1375,11 +1375,11 @@ export default function AdminSettingsPage() {
                             {log.eventType}
                           </span>
                         </td>
-                        <td style={{ color: '#f1f5f9' }}>{log.userEmail || 'Anonymous / System'}</td>
-                        <td style={{ fontFamily: 'monospace', color: '#94a3b8' }}>
+                        <td style={{ color: '#e6ebe8' }}>{log.userEmail || 'Anonymous / System'}</td>
+                        <td style={{ fontFamily: 'monospace', color: '#9ba5a0' }}>
                           {log.ipAddress || '—'}
                         </td>
-                        <td style={{ fontSize: '0.75rem', color: '#9ca3af' }}>
+                        <td style={{ fontSize: '0.75rem', color: '#9ba5a0' }}>
                           {new Date(log.createdAt).toLocaleString()}
                         </td>
                       </tr>
@@ -1522,8 +1522,8 @@ export default function AdminSettingsPage() {
             </button>
           </form>
 
-          <div style={{ marginTop: 'auto', paddingTop: '1.5rem', borderTop: '1px solid var(--admin-border, #1f2937)' }}>
-            <h4 style={{ fontSize: '0.875rem', fontWeight: 600, color: '#f9fafb', margin: '0 0 0.5rem 0' }}>
+          <div style={{ marginTop: 'auto', paddingTop: '1.5rem', borderTop: '1px solid var(--admin-border, #161b19)' }}>
+            <h4 style={{ fontSize: '0.875rem', fontWeight: 600, color: '#e6ebe8', margin: '0 0 0.5rem 0' }}>
               Add Custom Keystore Entry
             </h4>
             <form onSubmit={handleAddCustom} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
@@ -1544,7 +1544,7 @@ export default function AdminSettingsPage() {
                 />
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <label style={{ fontSize: '0.75rem', color: '#9ca3af', display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
+                <label style={{ fontSize: '0.75rem', color: '#9ba5a0', display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
                   <input
                     type="checkbox"
                     checked={customIsSecret}
@@ -1592,13 +1592,13 @@ export default function AdminSettingsPage() {
               <tbody>
                 {isLoading ? (
                   <tr>
-                    <td colSpan={5} style={{ textAlign: 'center', padding: '2rem', color: '#9ca3af' }}>
+                    <td colSpan={5} style={{ textAlign: 'center', padding: '2rem', color: '#9ba5a0' }}>
                       Loading database keystore...
                     </td>
                   </tr>
                 ) : settings.length === 0 ? (
                   <tr>
-                    <td colSpan={5} style={{ textAlign: 'center', padding: '2rem', color: '#9ca3af' }}>
+                    <td colSpan={5} style={{ textAlign: 'center', padding: '2rem', color: '#9ba5a0' }}>
                       No settings in database keystore.
                     </td>
                   </tr>
@@ -1611,12 +1611,12 @@ export default function AdminSettingsPage() {
                       </td>
                       <td style={{ fontFamily: 'monospace' }}>
                         {item.isSecret ? (
-                          <span style={{ color: '#9ca3af' }}>{item.value || '••••••••'}</span>
+                          <span style={{ color: '#9ba5a0' }}>{item.value || '••••••••'}</span>
                         ) : (
                           item.value || '<empty>'
                         )}
                       </td>
-                      <td style={{ color: '#9ca3af', fontSize: '0.75rem' }}>
+                      <td style={{ color: '#9ba5a0', fontSize: '0.75rem' }}>
                         {item.description || '—'}
                       </td>
                       <td>

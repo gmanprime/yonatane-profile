@@ -232,7 +232,7 @@ export default function ArticleEditorPage({
       <div className={styles.editorStudioRoot} style={{ alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
           <div className={styles.dirtyDot} style={{ width: 14, height: 14 }} />
-          <p style={{ color: '#94a3b8', fontSize: '0.9rem' }}>Loading article studio...</p>
+          <p style={{ color: '#9ba5a0', fontSize: '0.9rem' }}>Loading article studio...</p>
         </div>
       </div>
     );
@@ -242,7 +242,7 @@ export default function ArticleEditorPage({
     return (
       <div className={styles.editorStudioRoot} style={{ padding: '3rem', textAlign: 'center' }}>
         <h3 style={{ color: '#f87171' }}>Error loading article</h3>
-        <p style={{ color: '#94a3b8', margin: '1rem 0' }}>{error}</p>
+        <p style={{ color: '#9ba5a0', margin: '1rem 0' }}>{error}</p>
         <Link href="/admin/portfolio" className={styles.secondaryBtn}>
           ← Back to Portfolio Dashboard
         </Link>
@@ -323,7 +323,7 @@ export default function ArticleEditorPage({
             {/* Article Core Metadata Card */}
             <div className={styles.metaSection}>
               <h3 className={styles.metaSectionTitle}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34e0d0" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                   <polyline points="14 2 14 8 20 8" />
                 </svg>
@@ -507,7 +507,7 @@ export default function ArticleEditorPage({
           ) : (
             <>
               <span className={styles.savedDot} />
-              <span style={{ color: '#94a3b8' }}>All changes saved</span>
+              <span style={{ color: '#9ba5a0' }}>All changes saved</span>
             </>
           )}
         </div>
@@ -565,10 +565,10 @@ export default function ArticleEditorPage({
           <div className={styles.previewModalContent} onClick={(e) => e.stopPropagation()}>
             <div className={styles.previewModalHeader}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <span className={styles.topStatusPill} style={{ background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8' }}>
+                <span className={styles.topStatusPill} style={{ background: 'rgba(52, 224, 208, 0.15)', color: '#34e0d0' }}>
                   Live Article Preview
                 </span>
-                <span style={{ fontSize: '0.85rem', color: '#94a3b8' }}>
+                <span style={{ fontSize: '0.85rem', color: '#9ba5a0' }}>
                   {readingTimeMinutes} min read • {wordCount} words
                 </span>
               </div>
@@ -609,13 +609,13 @@ export default function ArticleEditorPage({
               <button
                 type="button"
                 onClick={() => setShowDeleteConfirm(false)}
-                style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', fontSize: '1.2rem' }}
+                style={{ background: 'none', border: 'none', color: '#9ba5a0', cursor: 'pointer', fontSize: '1.2rem' }}
               >
                 ×
               </button>
             </div>
             <div style={{ padding: '1.5rem' }}>
-              <p style={{ color: '#cbd5e1', fontSize: '0.9rem', lineHeight: 1.5, margin: '0 0 1.25rem' }}>
+              <p style={{ color: '#c4ccc8', fontSize: '0.9rem', lineHeight: 1.5, margin: '0 0 1.25rem' }}>
                 Are you sure you want to permanently delete <strong>&ldquo;{title}&rdquo;</strong>? This action cannot be undone.
               </p>
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.65rem' }}>

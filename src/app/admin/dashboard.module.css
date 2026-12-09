@@ -24,7 +24,7 @@
    Welcome Hero Banner
    -------------------------------------------------------------------------- */
 .welcomeBanner {
-  background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%);
+  background: linear-gradient(135deg, rgba(30, 36, 34, 0.7) 0%, rgba(15, 18, 17, 0.9) 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
   padding: 1.75rem 2rem;
@@ -43,21 +43,21 @@
   right: 0;
   width: 300px;
   height: 100%;
-  background: radial-gradient(circle at 100% 50%, rgba(59, 130, 246, 0.12) 0%, transparent 70%);
+  background: radial-gradient(circle at 100% 50%, rgba(242, 210, 48, 0.12) 0%, transparent 70%);
   pointer-events: none;
 }
 
 .welcomeTitle {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--a-text);
   letter-spacing: -0.02em;
   margin-bottom: 0.35rem;
 }
 
 .welcomeSubtitle {
   font-size: 0.9rem;
-  color: #94a3b8;
+  color: var(--a-muted);
   max-width: 600px;
   line-height: 1.5;
 }
@@ -77,7 +77,7 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 9999px;
   font-size: 0.75rem;
-  color: #cbd5e1;
+  color: var(--a-text-2);
   font-weight: 500;
 }
 
@@ -85,8 +85,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 8px #10b981;
+  background: var(--a-ok);
+  box-shadow: 0 0 8px var(--a-ok);
 }
 
 /* --------------------------------------------------------------------------
@@ -99,7 +99,7 @@
 }
 
 .metricCard {
-  background: linear-gradient(180deg, rgba(20, 28, 48, 0.6) 0%, rgba(13, 19, 34, 0.8) 100%);
+  background: linear-gradient(180deg, rgba(15, 18, 17, 0.6) 0%, rgba(15, 18, 17, 0.8) 100%);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 12px;
   padding: 1.5rem;
@@ -125,7 +125,7 @@
 .metricLabel {
   font-size: 0.82rem;
   font-weight: 600;
-  color: #94a3b8;
+  color: var(--a-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -137,25 +137,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: var(--a-text);
 }
 
 .metricIconBlue {
-  background: rgba(59, 130, 246, 0.15);
-  color: #60a5fa;
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: rgba(242, 210, 48, 0.15);
+  color: var(--a-info);
+  border: 1px solid rgba(242, 210, 48, 0.3);
 }
 
 .metricIconEmerald {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  background: rgba(74, 222, 128, 0.15);
+  color: var(--a-ok);
+  border: 1px solid rgba(74, 222, 128, 0.3);
 }
 
 .metricIconPurple {
-  background: rgba(139, 92, 246, 0.15);
-  color: #a78bfa;
-  border: 1px solid rgba(139, 92, 246, 0.3);
+  background: rgba(242, 210, 48, 0.15);
+  color: var(--a-info);
+  border: 1px solid rgba(242, 210, 48, 0.3);
 }
 
 .metricIconAmber {
@@ -167,14 +167,14 @@
 .metricValue {
   font-size: 2rem;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--a-text);
   letter-spacing: -0.03em;
   line-height: 1;
 }
 
 .metricSubtext {
   font-size: 0.78rem;
-  color: #64748b;
+  color: var(--a-faint);
   display: flex;
   align-items: center;
   gap: 0.4rem;
@@ -190,7 +190,7 @@
 }
 
 .quickActionCard {
-  background: linear-gradient(180deg, rgba(23, 33, 56, 0.7) 0%, rgba(15, 23, 42, 0.85) 100%);
+  background: linear-gradient(180deg, rgba(15, 18, 17, 0.7) 0%, rgba(15, 18, 17, 0.85) 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   padding: 1.35rem 1.5rem;
@@ -203,8 +203,8 @@
 }
 
 .quickActionCard:hover {
-  background: linear-gradient(180deg, rgba(30, 44, 76, 0.8) 0%, rgba(19, 29, 52, 0.95) 100%);
-  border-color: rgba(59, 130, 246, 0.4);
+  background: linear-gradient(180deg, rgba(15, 18, 17, 0.8) 0%, rgba(15, 18, 17, 0.95) 100%);
+  border-color: rgba(242, 210, 48, 0.4);
   transform: translateY(-2px);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
 }
@@ -216,9 +216,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(59, 130, 246, 0.12);
-  color: #60a5fa;
-  border: 1px solid rgba(59, 130, 246, 0.25);
+  background: rgba(242, 210, 48, 0.12);
+  color: var(--a-info);
+  border: 1px solid rgba(242, 210, 48, 0.25);
   flex-shrink: 0;
 }
 
@@ -229,23 +229,23 @@
 .quickActionTitle {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--a-text);
   margin-bottom: 0.2rem;
 }
 
 .quickActionDesc {
   font-size: 0.78rem;
-  color: #94a3b8;
+  color: var(--a-muted);
   line-height: 1.4;
 }
 
 .quickActionArrow {
-  color: #64748b;
+  color: var(--a-faint);
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
 .quickActionCard:hover .quickActionArrow {
-  color: #60a5fa;
+  color: var(--a-info);
   transform: translateX(3px);
 }
 
@@ -253,7 +253,7 @@
    Section Card Wrapper & Tables
    -------------------------------------------------------------------------- */
 .sectionCard {
-  background: #0d1322;
+  background: var(--a-surface);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
   overflow: hidden;
@@ -272,7 +272,7 @@
 .sectionTitle {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--a-text);
   letter-spacing: -0.01em;
   display: flex;
   align-items: center;
@@ -284,7 +284,7 @@
   font-weight: 600;
   padding: 0.15rem 0.5rem;
   background: rgba(255, 255, 255, 0.06);
-  color: #94a3b8;
+  color: var(--a-muted);
   border-radius: 9999px;
 }
 
@@ -293,8 +293,8 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.45rem 0.85rem;
-  background: #2563eb;
-  color: #ffffff;
+  background: var(--a-accent-strong);
+  color: var(--a-on-accent);
   border-radius: 7px;
   font-size: 0.82rem;
   font-weight: 600;
@@ -305,8 +305,9 @@
 }
 
 .headerButton:hover {
-  background: #3b82f6;
+  background: var(--a-accent);
   transform: translateY(-1px);
+  color: var(--a-on-accent);
 }
 
 /* Table */
@@ -324,7 +325,7 @@
 
 .table th {
   padding: 0.85rem 1.5rem;
-  color: #64748b;
+  color: var(--a-faint);
   font-weight: 600;
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -336,7 +337,7 @@
 .table td {
   padding: 1rem 1.5rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  color: #cbd5e1;
+  color: var(--a-text-2);
   vertical-align: middle;
 }
 
@@ -352,31 +353,31 @@
 
 .profileTitle {
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--a-text);
 }
 
 .profileDesc {
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--a-faint);
 }
 
 .stealthHashGroup {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  background: #090e1b;
+  background: var(--a-bg);
   border: 1px solid rgba(255, 255, 255, 0.1);
   padding: 0.3rem 0.65rem;
   border-radius: 6px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--a-mono);
   font-size: 0.8rem;
-  color: #60a5fa;
+  color: var(--a-info);
 }
 
 .copyButton {
   background: transparent;
   border: none;
-  color: #94a3b8;
+  color: var(--a-muted);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -387,12 +388,12 @@
 }
 
 .copyButton:hover {
-  color: #ffffff;
+  color: var(--a-text);
   background: rgba(255, 255, 255, 0.1);
 }
 
 .copySuccess {
-  color: #34d399 !important;
+  color: var(--a-ok) !important;
 }
 
 .badgeDefault {
@@ -403,9 +404,9 @@
   font-weight: 600;
   padding: 0.2rem 0.55rem;
   border-radius: 9999px;
-  background: rgba(16, 185, 129, 0.12);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  background: rgba(74, 222, 128, 0.12);
+  color: var(--a-ok);
+  border: 1px solid rgba(74, 222, 128, 0.3);
 }
 
 .badgeCustom {
@@ -416,14 +417,14 @@
   font-weight: 600;
   padding: 0.2rem 0.55rem;
   border-radius: 9999px;
-  background: rgba(59, 130, 246, 0.12);
-  color: #60a5fa;
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: rgba(242, 210, 48, 0.12);
+  color: var(--a-info);
+  border: 1px solid rgba(242, 210, 48, 0.3);
 }
 
 .visitsCountPill {
   font-weight: 700;
-  color: #ffffff;
+  color: var(--a-text);
   background: rgba(255, 255, 255, 0.05);
   padding: 0.25rem 0.65rem;
   border-radius: 6px;
@@ -439,7 +440,7 @@
 .actionIconBtn {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #94a3b8;
+  color: var(--a-muted);
   width: 32px;
   height: 32px;
   border-radius: 6px;
@@ -453,7 +454,7 @@
 
 .actionIconBtn:hover {
   background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  color: var(--a-text);
 }
 
 /* --------------------------------------------------------------------------
@@ -492,7 +493,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #94a3b8;
+  color: var(--a-muted);
 }
 
 .activityDetails {
@@ -504,7 +505,7 @@
 .activityTitle {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--a-text);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -512,7 +513,7 @@
 
 .activityMeta {
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--a-faint);
   display: flex;
   gap: 0.6rem;
 }
@@ -527,16 +528,16 @@
 
 .activityTime {
   font-size: 0.75rem;
-  color: #94a3b8;
+  color: var(--a-muted);
 }
 
 .activityProfileBadge {
   font-size: 0.7rem;
-  color: #60a5fa;
-  background: rgba(59, 130, 246, 0.1);
+  color: var(--a-info);
+  background: rgba(242, 210, 48, 0.1);
   padding: 0.15rem 0.45rem;
   border-radius: 4px;
-  font-family: monospace;
+  font-family: var(--a-mono);
 }
 
 /* Empty State */
@@ -548,7 +549,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  color: #64748b;
+  color: var(--a-faint);
 }
 
 .emptyIcon {
@@ -559,14 +560,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #475569;
+  color: var(--a-faint);
   margin-bottom: 0.5rem;
 }
 
 .emptyTitle {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--a-text-2);
 }
 
 .emptySubtitle {

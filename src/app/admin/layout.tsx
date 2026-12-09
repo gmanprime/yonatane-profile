@@ -1,9 +1,11 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import styles from './admin.module.css';
+import { IdleGuard } from '@/components/admin/IdleGuard';
+import { clearAdminSession } from '@/lib/auth/session-policy';
 
 interface NavItem {
   name: string;
@@ -66,6 +68,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     try {
       setIsLoggingOut(true);
       await fetch('/api/v1/auth/logout', { method: 'POST' });
+      clearAdminSession();
       router.push('/admin/login');
       router.refresh();
     } catch {
@@ -74,6 +77,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       setIsLoggingOut(false);
     }
   };
+
+  // Stable callback: IdleGuard re-arms (and re-stamps activity) whenever it changes.
+  const handleIdleExpire = useCallback(async () => {
+    try {
+      await fetch('/api/v1/auth/logout', { method: 'POST' });
+    } finally {
+      clearAdminSession();
+      router.push(`/admin/login?reason=idle&redirectTo=${encodeURIComponent(window.location.pathname)}`);
+      router.refresh();
+    }
+  }, [router]);
 
   // If visiting login or invite screen, render without the admin navigation shell
   if (pathname === '/admin/login' || pathname === '/admin/invite') {
@@ -256,6 +270,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <div className={`${styles.adminRoot} ${isMobileOpen ? styles.drawerOpen : ''}`}>
+      <IdleGuard onExpire={handleIdleExpire} />
       {/* Desktop Sidebar */}
       <aside className={`${styles.sidebar} ${isCollapsed ? styles.sidebarCollapsed : ''}`}>
         {navContent}

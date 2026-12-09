@@ -13,7 +13,7 @@
 
 /* Welcome Banner */
 .welcomeBanner {
-  background: linear-gradient(135deg, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 0.6) 100%);
+  background: linear-gradient(135deg, rgba(30, 36, 34, 0.4) 0%, rgba(15, 18, 17, 0.6) 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
   padding: 1.75rem 2rem;
@@ -27,14 +27,14 @@
 .welcomeTitle {
   font-size: 1.6rem;
   font-weight: 800;
-  color: #f8fafc;
+  color: var(--a-text);
   margin: 0 0 0.4rem;
   letter-spacing: -0.02em;
 }
 
 .welcomeSubtitle {
   font-size: 0.92rem;
-  color: #94a3b8;
+  color: var(--a-muted);
   margin: 0;
   max-width: 680px;
   line-height: 1.5;
@@ -48,15 +48,15 @@
 }
 
 .createBtn {
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  background: var(--a-accent);
   border: none;
-  color: #ffffff;
+  color: var(--a-on-accent);
   padding: 0.65rem 1.25rem;
   border-radius: 8px;
   font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 4px 14px rgba(242, 210, 48, 0.4);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -65,7 +65,7 @@
 
 .createBtn:hover {
   opacity: 0.95;
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.55);
+  box-shadow: 0 6px 18px rgba(242, 210, 48, 0.55);
 }
 
 /* KPI Metric Cards Grid */
@@ -76,7 +76,7 @@
 }
 
 .kpiCard {
-  background: #0d1322;
+  background: var(--a-surface);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   padding: 1.25rem 1.5rem;
@@ -102,13 +102,13 @@
 }
 
 .iconBlue {
-  background: rgba(59, 130, 246, 0.15);
-  color: #38bdf8;
+  background: rgba(242, 210, 48, 0.15);
+  color: var(--a-info);
 }
 
 .iconEmerald {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
+  background: rgba(74, 222, 128, 0.15);
+  color: var(--a-ok);
 }
 
 .iconAmber {
@@ -117,8 +117,8 @@
 }
 
 .iconPurple {
-  background: rgba(168, 85, 247, 0.15);
-  color: #c084fc;
+  background: rgba(242, 210, 48, 0.15);
+  color: var(--a-info);
 }
 
 .kpiContent {
@@ -129,19 +129,19 @@
 .kpiValue {
   font-size: 1.5rem;
   font-weight: 800;
-  color: #f8fafc;
+  color: var(--a-text);
   line-height: 1.2;
 }
 
 .kpiLabel {
   font-size: 0.78rem;
-  color: #94a3b8;
+  color: var(--a-muted);
   font-weight: 500;
 }
 
 /* Controls & Filter Bar */
 .controlBar {
-  background: #0d1322;
+  background: var(--a-surface);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   padding: 1rem 1.25rem;
@@ -172,25 +172,25 @@
   left: 0.85rem;
   top: 50%;
   transform: translateY(-50%);
-  color: #64748b;
+  color: var(--a-faint);
   pointer-events: none;
 }
 
 .searchInput {
   width: 100%;
   padding: 0.5rem 0.85rem 0.5rem 2.25rem;
-  background: #080c16;
+  background: var(--a-bg);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
-  color: #f8fafc;
+  color: var(--a-text);
   font-size: 0.85rem;
   outline: none;
   transition: all 0.15s ease;
 }
 
 .searchInput:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+  border-color: var(--a-accent);
+  box-shadow: 0 0 0 2px rgba(242, 210, 48, 0.2);
 }
 
 .statusPills {
@@ -204,7 +204,7 @@
 .statusFilterBtn {
   background: transparent;
   border: none;
-  color: #94a3b8;
+  color: var(--a-muted);
   padding: 0.3rem 0.75rem;
   border-radius: 6px;
   font-size: 0.78rem;
@@ -214,21 +214,21 @@
 }
 
 .statusFilterBtn:hover {
-  color: #f1f5f9;
+  color: var(--a-text);
 }
 
 .statusFilterActive {
-  background: #2563eb;
-  color: #ffffff;
+  background: var(--a-accent-strong);
+  color: var(--a-on-accent);
   font-weight: 600;
 }
 
 .tagFilterSelect {
   padding: 0.5rem 0.75rem;
-  background: #080c16;
+  background: var(--a-bg);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
-  color: #cbd5e1;
+  color: var(--a-text-2);
   font-size: 0.82rem;
   outline: none;
   cursor: pointer;
@@ -245,7 +245,7 @@
 .viewModeBtn {
   background: transparent;
   border: none;
-  color: #94a3b8;
+  color: var(--a-muted);
   padding: 0.35rem 0.6rem;
   border-radius: 6px;
   font-size: 0.8rem;
@@ -258,7 +258,7 @@
 
 .viewModeBtnActive {
   background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  color: var(--a-text);
 }
 
 /* Articles Cards Grid */
@@ -269,7 +269,7 @@
 }
 
 .articleCard {
-  background: #0d1322;
+  background: var(--a-surface);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   overflow: hidden;
@@ -280,7 +280,7 @@
 
 .articleCard:hover {
   transform: translateY(-3px);
-  border-color: rgba(56, 189, 248, 0.3);
+  border-color: rgba(52, 224, 208, 0.3);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
 }
 
@@ -288,7 +288,7 @@
   width: 100%;
   height: 180px;
   position: relative;
-  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  background: linear-gradient(135deg, var(--a-surface-2) 0%, var(--a-surface) 100%);
   overflow: hidden;
 }
 
@@ -305,8 +305,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #131d31 0%, #090d16 100%);
-  color: #38bdf8;
+  background: linear-gradient(135deg, var(--a-surface) 0%, var(--a-bg) 100%);
+  color: var(--a-info);
   opacity: 0.6;
 }
 
@@ -328,7 +328,7 @@
 .cardTitle {
   font-size: 1.15rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--a-text);
   margin: 0;
   line-height: 1.35;
   display: -webkit-box;
@@ -339,7 +339,7 @@
 
 .cardSubtitle {
   font-size: 0.85rem;
-  color: #94a3b8;
+  color: var(--a-muted);
   margin: 0;
   line-height: 1.5;
   display: -webkit-box;
@@ -353,11 +353,11 @@
   align-items: center;
   gap: 0.4rem;
   font-size: 0.75rem;
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.08);
+  color: var(--a-info);
+  background: rgba(52, 224, 208, 0.08);
   padding: 0.25rem 0.5rem;
   border-radius: 5px;
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  border: 1px solid rgba(52, 224, 208, 0.2);
   width: fit-content;
 }
 
@@ -374,7 +374,7 @@
   padding: 0.15rem 0.45rem;
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.05);
-  color: #cbd5e1;
+  color: var(--a-text-2);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -386,7 +386,7 @@
   align-items: center;
   justify-content: space-between;
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--a-faint);
 }
 
 .cardActions {
@@ -398,7 +398,7 @@
 .actionIconBtn {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #94a3b8;
+  color: var(--a-muted);
   width: 28px;
   height: 28px;
   border-radius: 6px;
@@ -412,13 +412,13 @@
 
 .actionIconBtn:hover {
   background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  color: var(--a-text);
 }
 
 .editCardBtn {
-  background: rgba(59, 130, 246, 0.1);
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  color: #60a5fa;
+  background: rgba(242, 210, 48, 0.1);
+  border: 1px solid rgba(242, 210, 48, 0.3);
+  color: var(--a-info);
   padding: 0.25rem 0.65rem;
   border-radius: 6px;
   font-size: 0.75rem;
@@ -428,13 +428,13 @@
 }
 
 .editCardBtn:hover {
-  background: rgba(59, 130, 246, 0.2);
-  color: #ffffff;
+  background: rgba(242, 210, 48, 0.2);
+  color: var(--a-text);
 }
 
 /* Table View */
 .tableContainer {
-  background: #0d1322;
+  background: var(--a-surface);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   overflow-x: auto;
@@ -455,7 +455,7 @@
 
 .articlesTable th {
   background: rgba(255, 255, 255, 0.02);
-  color: #94a3b8;
+  color: var(--a-muted);
   font-weight: 600;
   text-transform: uppercase;
   font-size: 0.72rem;
@@ -477,7 +477,7 @@
   height: 42px;
   border-radius: 6px;
   object-fit: cover;
-  background: #080c16;
+  background: var(--a-bg);
   border: 1px solid rgba(255, 255, 255, 0.1);
   flex-shrink: 0;
 }
@@ -490,24 +490,24 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #38bdf8;
+  color: var(--a-info);
   flex-shrink: 0;
 }
 
 .tableTitleText {
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--a-text);
   text-decoration: none;
 }
 
 .tableTitleText:hover {
-  color: #38bdf8;
+  color: var(--a-info);
 }
 
 /* Empty State */
 .emptyState {
   padding: 4rem 2rem;
-  background: #0d1322;
+  background: var(--a-surface);
   border: 1px dashed rgba(255, 255, 255, 0.12);
   border-radius: 14px;
   text-align: center;
@@ -521,24 +521,24 @@
   width: 56px;
   height: 56px;
   border-radius: 14px;
-  background: rgba(56, 189, 248, 0.1);
+  background: rgba(52, 224, 208, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #38bdf8;
+  color: var(--a-info);
   margin-bottom: 0.5rem;
 }
 
 .emptyTitle {
   font-size: 1.15rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--a-text);
   margin: 0;
 }
 
 .emptySubtitle {
   font-size: 0.85rem;
-  color: #94a3b8;
+  color: var(--a-muted);
   max-width: 480px;
   margin: 0;
   line-height: 1.5;
@@ -558,7 +558,7 @@
 }
 
 .modalContent {
-  background: #0d1322;
+  background: var(--a-surface);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 14px;
   width: 100%;
@@ -579,20 +579,20 @@
 .modalTitle {
   font-size: 1.2rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--a-text);
   margin: 0 0 0.25rem;
 }
 
 .modalSubtitle {
   font-size: 0.82rem;
-  color: #94a3b8;
+  color: var(--a-muted);
   margin: 0;
 }
 
 .closeBtn {
   background: none;
   border: none;
-  color: #94a3b8;
+  color: var(--a-muted);
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
@@ -615,23 +615,23 @@
 .label {
   font-size: 0.82rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--a-text-2);
 }
 
 .input {
   width: 100%;
   padding: 0.6rem 0.85rem;
-  background: #080c16;
+  background: var(--a-bg);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 7px;
-  color: #f8fafc;
+  color: var(--a-text);
   font-size: 0.88rem;
   outline: none;
 }
 
 .input:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+  border-color: var(--a-accent);
+  box-shadow: 0 0 0 2px rgba(242, 210, 48, 0.2);
 }
 
 .templateGrid {
@@ -651,25 +651,25 @@
 }
 
 .templateCard:hover {
-  background: rgba(56, 189, 248, 0.06);
-  border-color: rgba(56, 189, 248, 0.25);
+  background: rgba(52, 224, 208, 0.06);
+  border-color: rgba(52, 224, 208, 0.25);
 }
 
 .templateCardSelected {
-  background: rgba(56, 189, 248, 0.12);
-  border-color: #38bdf8;
+  background: rgba(52, 224, 208, 0.12);
+  border-color: var(--a-info);
 }
 
 .templateTitle {
   font-size: 0.85rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--a-text);
   margin: 0 0 0.2rem;
 }
 
 .templateDesc {
   font-size: 0.72rem;
-  color: #94a3b8;
+  color: var(--a-muted);
   margin: 0;
   line-height: 1.4;
 }
@@ -685,7 +685,7 @@
 .cancelBtn {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #cbd5e1;
+  color: var(--a-text-2);
   padding: 0.5rem 1rem;
   border-radius: 7px;
   font-size: 0.85rem;
@@ -693,9 +693,9 @@
 }
 
 .submitBtn {
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  background: var(--a-accent);
   border: none;
-  color: #ffffff;
+  color: var(--a-on-accent);
   padding: 0.5rem 1.25rem;
   border-radius: 7px;
   font-size: 0.85rem;
